@@ -6,13 +6,22 @@
 //
 
 import Foundation
+import Components
 
-// swiftlint:disable nesting
 enum Home {
     enum Fetch {
         struct ViewModel {
             let title: String
         }
     }
+
+    enum Coins {
+        struct Response {
+            let title: String
+        }
+        struct ViewModel {
+            let title: [String]
+            let model: CoinViewModel
+        }
+    }
 }
-// swiftlint:enable nesting
