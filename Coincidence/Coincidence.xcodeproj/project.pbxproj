@@ -10,12 +10,20 @@
 		19BDCFE42BEA7B7C007E1399 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */; };
 		19BDCFE62BEA7B7C007E1399 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */; };
 		19BDCFE82BEA7B7C007E1399 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE72BEA7B7C007E1399 /* ViewController.swift */; };
-		19BDCFEB2BEA7B7C007E1399 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 19BDCFEA2BEA7B7C007E1399 /* Base */; };
 		19BDCFED2BEA7B7E007E1399 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 19BDCFEC2BEA7B7E007E1399 /* Assets.xcassets */; };
 		19BDCFF02BEA7B7E007E1399 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 19BDCFEF2BEA7B7E007E1399 /* Base */; };
 		19BDCFFB2BEA7B7E007E1399 /* CoincidenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFFA2BEA7B7E007E1399 /* CoincidenceTests.swift */; };
 		19BDD0052BEA7B7E007E1399 /* CoincidenceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0042BEA7B7E007E1399 /* CoincidenceUITests.swift */; };
 		19BDD0072BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0062BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift */; };
+		19BDD01D2BEA98A5007E1399 /* Home.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19BDD0162BEA98A5007E1399 /* Home.storyboard */; };
+		19BDD01E2BEA98A5007E1399 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0172BEA98A5007E1399 /* HomeViewController.swift */; };
+		19BDD01F2BEA98A5007E1399 /* HomePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0182BEA98A5007E1399 /* HomePresenter.swift */; };
+		19BDD0202BEA98A5007E1399 /* HomeInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0192BEA98A5007E1399 /* HomeInteractor.swift */; };
+		19BDD0212BEA98A5007E1399 /* HomeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01A2BEA98A5007E1399 /* HomeModels.swift */; };
+		19BDD0222BEA98A5007E1399 /* HomeWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01B2BEA98A5007E1399 /* HomeWorker.swift */; };
+		19BDD0232BEA98A5007E1399 /* HomeRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01C2BEA98A5007E1399 /* HomeRouter.swift */; };
+		19BDD0252BEA9AD8007E1399 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19BDD0242BEA9AD8007E1399 /* Main.storyboard */; };
+		19BDD0282BEA9C8C007E1399 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0272BEA9C8C007E1399 /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,7 +48,6 @@
 		19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		19BDCFE72BEA7B7C007E1399 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		19BDCFEA2BEA7B7C007E1399 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		19BDCFEC2BEA7B7E007E1399 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		19BDCFEF2BEA7B7E007E1399 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		19BDCFF12BEA7B7E007E1399 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -49,6 +56,15 @@
 		19BDD0002BEA7B7E007E1399 /* CoincidenceUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CoincidenceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		19BDD0042BEA7B7E007E1399 /* CoincidenceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincidenceUITests.swift; sourceTree = "<group>"; };
 		19BDD0062BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincidenceUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		19BDD0162BEA98A5007E1399 /* Home.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Home.storyboard; sourceTree = "<group>"; };
+		19BDD0172BEA98A5007E1399 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		19BDD0182BEA98A5007E1399 /* HomePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePresenter.swift; sourceTree = "<group>"; };
+		19BDD0192BEA98A5007E1399 /* HomeInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInteractor.swift; sourceTree = "<group>"; };
+		19BDD01A2BEA98A5007E1399 /* HomeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModels.swift; sourceTree = "<group>"; };
+		19BDD01B2BEA98A5007E1399 /* HomeWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWorker.swift; sourceTree = "<group>"; };
+		19BDD01C2BEA98A5007E1399 /* HomeRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRouter.swift; sourceTree = "<group>"; };
+		19BDD0242BEA9AD8007E1399 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = Main.storyboard; path = ../../../../.Trash/Main.storyboard; sourceTree = "<group>"; };
+		19BDD0272BEA9C8C007E1399 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,10 +115,12 @@
 		19BDCFE22BEA7B7C007E1399 /* Coincidence */ = {
 			isa = PBXGroup;
 			children = (
+				19BDD0132BEA9866007E1399 /* Scenes */,
 				19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */,
+				19BDD0272BEA9C8C007E1399 /* Constants.swift */,
 				19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */,
 				19BDCFE72BEA7B7C007E1399 /* ViewController.swift */,
-				19BDCFE92BEA7B7C007E1399 /* Main.storyboard */,
+				19BDD0242BEA9AD8007E1399 /* Main.storyboard */,
 				19BDCFEC2BEA7B7E007E1399 /* Assets.xcassets */,
 				19BDCFEE2BEA7B7E007E1399 /* LaunchScreen.storyboard */,
 				19BDCFF12BEA7B7E007E1399 /* Info.plist */,
@@ -125,6 +143,28 @@
 				19BDD0062BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift */,
 			);
 			path = CoincidenceUITests;
+			sourceTree = "<group>";
+		};
+		19BDD0132BEA9866007E1399 /* Scenes */ = {
+			isa = PBXGroup;
+			children = (
+				19BDD0142BEA988C007E1399 /* Home */,
+			);
+			path = Scenes;
+			sourceTree = "<group>";
+		};
+		19BDD0142BEA988C007E1399 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				19BDD0162BEA98A5007E1399 /* Home.storyboard */,
+				19BDD0172BEA98A5007E1399 /* HomeViewController.swift */,
+				19BDD0192BEA98A5007E1399 /* HomeInteractor.swift */,
+				19BDD0182BEA98A5007E1399 /* HomePresenter.swift */,
+				19BDD01A2BEA98A5007E1399 /* HomeModels.swift */,
+				19BDD01B2BEA98A5007E1399 /* HomeWorker.swift */,
+				19BDD01C2BEA98A5007E1399 /* HomeRouter.swift */,
+			);
+			path = Home;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -233,7 +273,8 @@
 			files = (
 				19BDCFED2BEA7B7E007E1399 /* Assets.xcassets in Resources */,
 				19BDCFF02BEA7B7E007E1399 /* Base in Resources */,
-				19BDCFEB2BEA7B7C007E1399 /* Base in Resources */,
+				19BDD01D2BEA98A5007E1399 /* Home.storyboard in Resources */,
+				19BDD0252BEA9AD8007E1399 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,6 +299,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19BDD01E2BEA98A5007E1399 /* HomeViewController.swift in Sources */,
+				19BDD01F2BEA98A5007E1399 /* HomePresenter.swift in Sources */,
+				19BDD0202BEA98A5007E1399 /* HomeInteractor.swift in Sources */,
+				19BDD0212BEA98A5007E1399 /* HomeModels.swift in Sources */,
+				19BDD0222BEA98A5007E1399 /* HomeWorker.swift in Sources */,
+				19BDD0282BEA9C8C007E1399 /* Constants.swift in Sources */,
+				19BDD0232BEA98A5007E1399 /* HomeRouter.swift in Sources */,
 				19BDCFE82BEA7B7C007E1399 /* ViewController.swift in Sources */,
 				19BDCFE42BEA7B7C007E1399 /* AppDelegate.swift in Sources */,
 				19BDCFE62BEA7B7C007E1399 /* SceneDelegate.swift in Sources */,
@@ -297,14 +345,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		19BDCFE92BEA7B7C007E1399 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				19BDCFEA2BEA7B7C007E1399 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		19BDCFEE2BEA7B7E007E1399 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -447,7 +487,7 @@
 				INFOPLIST_FILE = Coincidence/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -475,7 +515,7 @@
 				INFOPLIST_FILE = Coincidence/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
