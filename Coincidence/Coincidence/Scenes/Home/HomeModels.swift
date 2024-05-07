@@ -2,17 +2,26 @@
 //  HomeModels.swift
 //  Coincidence
 //
-//  Created by Furkan MobBook on 7.05.2024.
+//  Created by Furkan Eruçar on 7.05.2024.
 //
 
 import Foundation
+import Components
 
-// swiftlint:disable nesting
 enum Home {
     enum Fetch {
         struct ViewModel {
             let title: String
         }
     }
+
+    enum Coins {
+        struct Response {
+            let title: String
+        }
+        struct ViewModel {
+            let title: [String]
+            let model: CoinViewModel
+        }
+    }
 }
-// swiftlint:enable nesting

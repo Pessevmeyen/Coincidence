@@ -2,17 +2,28 @@
 //  HomeViewController.swift
 //  Coincidence
 //
-//  Created by Furkan MobBook on 7.05.2024.
+//  Created by Furkan Eruçar on 7.05.2024.
 //
 
 import UIKit
+import Components
 
 protocol HomeDisplayLogic: AnyObject {
     func displayUIElements(viewModel: Home.Fetch.ViewModel)
+    func displayCoins(viewModel: Home.Coins.ViewModel)
 }
 
 final class HomeViewController: UIViewController {
-    @IBOutlet var tableView: UITableView!
+    @IBOutlet var tableView: UITableView! {
+        didSet {
+            tableView.register(CoinTableViewCell.self)
+            tableView.dataSource = self
+            tableView.delegate = self
+            tableView.tableHeaderView = UIView()
+        }
+    }
+
+    var viewModel: Home.Coins.ViewModel?
 
     var interactor: HomeBusinessLogic?
     var router: (HomeRoutingLogic & HomeDataPassing)?
@@ -50,8 +61,26 @@ final class HomeViewController: UIViewController {
     }
 }
 
+extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        viewModel?.title.count ?? .zero
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell: CoinTableViewCell = tableView.dequeueCell(indexPath: indexPath)
+        cell.selectionStyle = .none
+        guard let model = viewModel?.model else { return UITableViewCell() }
+        cell.configure(viewModel: model)
+        return cell
+    }
+}
+
 extension HomeViewController: HomeDisplayLogic {
     func displayUIElements(viewModel: Home.Fetch.ViewModel) {
         title = viewModel.title
+    }
+
+    func displayCoins(viewModel: Home.Coins.ViewModel) {
+        self.viewModel = viewModel
     }
 }

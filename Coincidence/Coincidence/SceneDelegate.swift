@@ -2,7 +2,7 @@
 //  SceneDelegate.swift
 //  Coincidence
 //
-//  Created by Furkan MobBook on 7.05.2024.
+//  Created by Furkan Eruçar on 7.05.2024.
 //
 
 import UIKit
@@ -53,7 +53,7 @@ extension SceneDelegate {
     func setInitialController(with window: UIWindow?) {
         let dashboardViewController = createTabBarItem(
             viewController: HomeViewController.self,
-            title: "Home"
+            title: Constants.Home.homeTitle
         )
         window?.rootViewController = dashboardViewController
         window?.makeKeyAndVisible()
