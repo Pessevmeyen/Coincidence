@@ -53,7 +53,7 @@ extension SceneDelegate {
     func setInitialController(with window: UIWindow?) {
         let dashboardViewController = createTabBarItem(
             viewController: HomeViewController.self,
-            title: "Home"
+            title: Constants.Home.homeTitle
         )
         window?.rootViewController = dashboardViewController
         window?.makeKeyAndVisible()
