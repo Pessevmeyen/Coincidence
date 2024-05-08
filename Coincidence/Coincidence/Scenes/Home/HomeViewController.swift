@@ -17,8 +17,8 @@ final class HomeViewController: UIViewController {
     @IBOutlet var tableView: UITableView! {
         didSet {
             tableView.register(CoinTableViewCell.self)
-            tableView.dataSource = self
-            tableView.delegate = self
+//            tableView.dataSource = self
+//            tableView.delegate = self
             tableView.tableHeaderView = UIView()
         }
     }
@@ -58,20 +58,6 @@ final class HomeViewController: UIViewController {
         presenter.viewController = viewController
         router.viewController = viewController
         router.dataStore = interactor
-    }
-}
-
-extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        viewModel?.title.count ?? .zero
-    }
-
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell: CoinTableViewCell = tableView.dequeueCell(indexPath: indexPath)
-        cell.selectionStyle = .none
-        guard let model = viewModel?.model else { return UITableViewCell() }
-        cell.configure(viewModel: model)
-        return cell
     }
 }
 

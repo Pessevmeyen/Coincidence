@@ -5,6 +5,7 @@
 //  Created by Furkan Eruçar on 7.05.2024.
 //
 
+import API
 import Foundation
 import Components
 
@@ -17,11 +18,10 @@ enum Home {
 
     enum Coins {
         struct Response {
-            let title: String
+            let items: CoinListResponse
         }
         struct ViewModel {
-            let title: [String]
-            let model: CoinViewModel
+            let items: [CoinViewModel]
         }
     }
 }
