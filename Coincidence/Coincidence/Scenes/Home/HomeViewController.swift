@@ -11,6 +11,13 @@ import Components
 protocol HomeDisplayLogic: AnyObject {
     func displayUIElements(viewModel: Home.Fetch.ViewModel)
     func displayCoins(viewModel: Home.Coins.ViewModel)
+    func displaySortItems(viewModel: Home.SortItems.ViewModel)
+    func displaySortAsPrice()
+    func displaySortAsMarketCap()
+    func displaySortAs24HVolume()
+    func displaySortAsChange()
+    func displaySortAsListedAt()
+    func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel)
 }
 
 final class HomeViewController: UIViewController {
@@ -47,6 +54,7 @@ final class HomeViewController: UIViewController {
         super.viewDidLoad()
         interactor?.fetchUIElements()
         interactor?.fetchCoinList()
+        interactor?.fetchSortItems()
     }
 
     // MARK: Setup
@@ -62,10 +70,6 @@ final class HomeViewController: UIViewController {
         presenter.viewController = viewController
         router.viewController = viewController
         router.dataStore = interactor
-    }
-
-    @IBAction func sortList(_ sender: UIButton) {
-        // do something
     }
 }
 
@@ -92,10 +96,42 @@ extension HomeViewController: HomeDisplayLogic {
         title = viewModel.title
         headerTitle.text = viewModel.headerTitle
         sortingButton.layer.cornerRadius = sortingButton.frame.height / 2
+//        sortingButton.setTitle(viewModel.initialButtonTitle, for: .normal)
     }
 
     func displayCoins(viewModel: Home.Coins.ViewModel) {
         self.viewModel = viewModel
+        tableView.reloadData()
+    }
+
+    func displaySortItems(viewModel: Home.SortItems.ViewModel) {
+        sortingButton.menu = viewModel.menu
+        sortingButton.showsMenuAsPrimaryAction = true
+    }
+
+    func displaySortAsPrice() {
+        interactor?.sortAsPrice()
+    }
+
+    func displaySortAsMarketCap() {
+        interactor?.sortAsMarketCap()
+    }
+
+    func displaySortAs24HVolume() {
+        interactor?.sortAs24HVolume()
+    }
+
+    func displaySortAsChange() {
+        interactor?.sortAsChange()
+    }
+
+    func displaySortAsListedAt() {
+        interactor?.sortAsListedAt()
+    }
+
+    func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel) {
+        sortingButton.setTitle(viewModel.buttonTitle, for: .normal)
+        self.viewModel?.items = viewModel.items
         tableView.reloadData()
     }
 }

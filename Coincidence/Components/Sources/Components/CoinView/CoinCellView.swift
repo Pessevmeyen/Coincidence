@@ -16,25 +16,43 @@ struct CoinCellView: View {
 
     var body: some View {
         HStack {
-            Image("")
+            coinIconView
             nameVStackView
+            Spacer()
             priceVStackView
         }
+        .frame(height: 48)
+    }
+
+    @ViewBuilder var coinIconView: some View {
+        let url = URL(string: viewModel.icon)!
+        ResizableAsyncImage(url: url)
+            .frame(width: 20, height: 20)
     }
 
     @ViewBuilder var nameVStackView: some View {
-        VStack {
+        VStack(alignment: .leading) {
             Text(viewModel.symbol)
+                .foregroundColor(Color.gray)
+                .font(.system(size: 18, weight: .regular, design: .default))
             Text(viewModel.name)
+                .foregroundColor(Color.black)
+                .font(.system(size: 18, weight: .medium, design: .default))
         }
+        .frame(alignment: .leading)
+        .padding(.leading, 12)
     }
 
     @ViewBuilder var priceVStackView: some View {
-        VStack {
+        VStack(alignment: .trailing) {
             Text(viewModel.price)
+                .foregroundColor(Color.black)
+                .font(.system(size: 20, weight: .medium, design: .default))
             Text(viewModel.change)
+                .font(.system(size: 16, weight: .medium, design: .default))
                 .foregroundStyle(viewModel.change.contains("-") ? .red : .green)
         }
+        .frame(alignment: .trailing)
     }
 }
 
