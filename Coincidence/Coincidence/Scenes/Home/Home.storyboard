@@ -28,20 +28,15 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jq2-iN-eiI">
-                                <rect key="frame" x="264.5" y="56" width="125.5" height="35"/>
-                                <color key="backgroundColor" systemColor="systemPurpleColor"/>
-                                <color key="tintColor" systemColor="systemBackgroundColor"/>
+                                <rect key="frame" x="352" y="56" width="50" height="34"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="ButtonButton"/>
-                                <connections>
-                                    <action selector="sortList:" destination="nxe-uw-h5I" eventType="touchUpInside" id="xsR-dH-Z7N"/>
-                                </connections>
+                                <buttonConfiguration key="configuration" style="plain" image="line.3.horizontal.decrease.circle" catalog="system"/>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="acR-sl-ate"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="jq2-iN-eiI" secondAttribute="trailing" constant="24" id="FJQ-o9-O58"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="jq2-iN-eiI" secondAttribute="trailing" constant="12" id="FJQ-o9-O58"/>
                             <constraint firstItem="ugZ-5U-WKV" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="12" id="IVh-HR-Lgc"/>
                             <constraint firstItem="WSd-xx-9bA" firstAttribute="top" secondItem="ugZ-5U-WKV" secondAttribute="bottom" constant="12" id="aON-3a-kJ3"/>
                             <constraint firstItem="ugZ-5U-WKV" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" constant="12" id="cHw-gQ-OPt"/>
@@ -63,11 +58,9 @@
         </scene>
     </scenes>
     <resources>
+        <image name="line.3.horizontal.decrease.circle" catalog="system" width="128" height="123"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
-        <systemColor name="systemPurpleColor">
-            <color red="0.68627450980000004" green="0.32156862749999998" blue="0.87058823529999996" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
