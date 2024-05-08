@@ -23,6 +23,9 @@ final class HomeViewController: UIViewController {
         }
     }
 
+    @IBOutlet var headerTitle: UILabel!
+    @IBOutlet var sortingButton: UIButton!
+
     var viewModel: Home.Coins.ViewModel?
 
     var interactor: HomeBusinessLogic?
@@ -60,6 +63,10 @@ final class HomeViewController: UIViewController {
         router.viewController = viewController
         router.dataStore = interactor
     }
+
+    @IBAction func sortList(_ sender: UIButton) {
+        // do something
+    }
 }
 
 extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
@@ -83,6 +90,8 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
 extension HomeViewController: HomeDisplayLogic {
     func displayUIElements(viewModel: Home.Fetch.ViewModel) {
         title = viewModel.title
+        headerTitle.text = viewModel.headerTitle
+        sortingButton.layer.cornerRadius = sortingButton.frame.height / 2
     }
 
     func displayCoins(viewModel: Home.Coins.ViewModel) {

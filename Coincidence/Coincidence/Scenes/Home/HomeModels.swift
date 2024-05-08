@@ -13,6 +13,7 @@ enum Home {
     enum Fetch {
         struct ViewModel {
             let title: String
+            let headerTitle: String
         }
     }
 

@@ -20,7 +20,8 @@ final class HomePresenter: HomePresentationLogic {
     func presentUIElements() {
         viewController?.displayUIElements(
             viewModel: .init(
-                title: Constants.Home.homeTitle
+                title: Constants.Home.homeTitle,
+                headerTitle: "Ranking List"
             )
         )
     }
