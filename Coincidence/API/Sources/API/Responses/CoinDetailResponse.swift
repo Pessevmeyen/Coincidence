@@ -2,7 +2,7 @@
 //  CoinDetailResponse.swift
 //
 //
-//  Created by Furkan MobBook on 9.05.2024.
+//  Created by Furkan Eruçar on 9.05.2024.
 //
 
 import Foundation

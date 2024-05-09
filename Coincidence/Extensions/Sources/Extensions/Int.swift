@@ -2,7 +2,7 @@
 //  Int.swift
 //
 //
-//  Created by Furkan MobBook on 8.05.2024.
+//  Created by Furkan Eruçar on 8.05.2024.
 //
 
 import Foundation
