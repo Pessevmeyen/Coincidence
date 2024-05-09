@@ -10,16 +10,6 @@ import Foundation
 public struct CoinListResponse: Codable {
     public let status: String?
     public let data: ResponseData?
-
-    public init(status: String? = nil, data: ResponseData? = nil) {
-        self.status = status
-        self.data = data
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case status
-        case data
-    }
 }
 
 // MARK: - DataClass

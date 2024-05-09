@@ -18,6 +18,7 @@ public enum HTTPMethod: String {
 
 public enum Endpoint {
     case fetchCoin
+    case getCoinDetail(CoinDetailRequest)
 }
 
 extension Endpoint: EndpointProtocol {
@@ -25,6 +26,8 @@ extension Endpoint: EndpointProtocol {
         switch self {
         case .fetchCoin:
             return "coins"
+        case let .getCoinDetail(request):
+            return "coin/\(request.id)"
         }
     }
 }
