@@ -32,16 +32,18 @@ public class NetworkingManager: NetworkManagerProtocol {
             headers: HTTPHeaders.default,
             interceptor: nil
         ).response { response in
+            print(response.request?.url ?? URL(fileURLWithPath: ""))
             switch response.result {
             case .success:
                 do {
                     if let data = response.data {
                         let responseData = try JSONDecoder().decode(T.self, from: data)
                         completion(.success(responseData))
-                        makeJSONLogPretty(data: data, url: response.request?.url ?? URL(fileURLWithPath: ""))
+                        makeJSONLogPretty(data: data)
                     }
                 } catch {
                     completion(.failure(error))
+                    print(error.localizedDescription)
                 }
             case let .failure(error):
                 print("Error: \(error)")
@@ -51,12 +53,11 @@ public class NetworkingManager: NetworkManagerProtocol {
     }
 }
 
-public func makeJSONLogPretty(data: Data, url: URL) {
+public func makeJSONLogPretty(data: Data) {
     do {
         let jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
         let jsonData = try JSONSerialization.data(withJSONObject: jsonObject, options: [.prettyPrinted])
         if let jsonString = String(data: jsonData, encoding: .utf8) {
-            print(url)
             print(jsonString)
         } else {
             print("Failed to convert JSON data to string.")
