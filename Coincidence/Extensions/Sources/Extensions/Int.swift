@@ -9,6 +9,6 @@ import Foundation
 
 public extension Int? {
     var intValue: Int {
-        self ?? 0
+        self ?? .zero
     }
 }

@@ -37,4 +37,24 @@ public extension UIApplication {
             return controllerName
         }
     }
+
+    /// Returns top view controller in the window.
+    func topViewController(
+        controller: UIViewController? = UIApplication.shared.keyWindow?.rootViewController
+    ) -> UIViewController? {
+        if let navigationController = controller as? UINavigationController {
+            return topViewController(controller: navigationController.visibleViewController)
+        }
+        if let tabController = controller as? UITabBarController {
+            if let selected = tabController.selectedViewController as? UINavigationController {
+                return topViewController(controller: selected.visibleViewController)
+            }
+
+            return topViewController(controller: tabController.selectedViewController)
+        }
+        if let presented = controller?.presentedViewController {
+            return topViewController(controller: presented)
+        }
+        return controller
+    }
 }
