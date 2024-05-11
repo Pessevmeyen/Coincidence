@@ -7,7 +7,10 @@
 
 import Foundation
 
+/// A namespace for constants related to the Home module.
 public enum Constants {
+
+    /// A namespace for constants related to the Home screen.
     enum Home {
         static let homeTitle: String = "Home"
         static let refreshTitle = "Refreshing"
