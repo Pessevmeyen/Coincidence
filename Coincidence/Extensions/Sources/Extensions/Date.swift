@@ -29,6 +29,7 @@ public extension DateFormatter {
 
     enum Format: String {
         case yyyyMMdd = "dd/MM/yyyy"
+        case HHmm = "HH:mm"
     }
 }
 
