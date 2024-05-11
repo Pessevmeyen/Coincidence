@@ -68,29 +68,29 @@ final class DetailPresenter: DetailPresentationLogic {
 
 extension DetailPresenter {
     func generateHourArray() -> [String] {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "HH:mm"
         var hourArray: [String] = []
-
-        // Şu anki saat bilgisini al
         let currentDate = Date()
+        let calendar = Calendar.current
 
-        // Başlangıç saatini belirle
-        var dateComponent = DateComponents()
-        dateComponent.hour = -24
-        guard let startDate = Calendar.current.date(byAdding: dateComponent, to: currentDate) else {
-            return hourArray
-        }
+        guard let startDate = calendar.date(
+            bySettingHour: calendar.component(.hour, from: currentDate),
+            minute: 0,
+            second: 0,
+            of: currentDate
+        ) else { return hourArray }
 
-        // Başlangıç saatinden 24 saat öncesine kadar saatleri ekleyerek dizi oluştur
         var currentDateForLoop = startDate
-        while currentDateForLoop <= currentDate {
-            let hourString = dateFormatter.string(from: currentDateForLoop)
+        for _ in 0..<24 {
+            let hourString = currentDateForLoop.string(with: .HHmm)
             hourArray.append(hourString)
 
-            currentDateForLoop = Calendar.current.date(byAdding: .hour, value: 1, to: currentDateForLoop) ?? currentDateForLoop
+            currentDateForLoop = calendar.date(
+                byAdding: .hour,
+                value: -1,
+                to: currentDateForLoop
+            ) ?? currentDateForLoop
         }
 
-        return hourArray
+        return hourArray.reversed()
     }
 }
