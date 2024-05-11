@@ -14,12 +14,17 @@
 		190869392BEC1B4D001EB686 /* DetailModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869322BEC1B4D001EB686 /* DetailModels.swift */; };
 		1908693A2BEC1B4D001EB686 /* DetailWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869332BEC1B4D001EB686 /* DetailWorker.swift */; };
 		1908693B2BEC1B4D001EB686 /* DetailRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869342BEC1B4D001EB686 /* DetailRouter.swift */; };
+		1920BA8F2BEF00F50000566B /* HomeViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1920BA8E2BEF00F50000566B /* HomeViewControllerTests.swift */; };
+		1920BA922BEF01490000566B /* HomeRouterSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1920BA912BEF01490000566B /* HomeRouterSpy.swift */; };
+		192945DB2BEF06BF004782C8 /* MockService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192945DA2BEF06BF004782C8 /* MockService.swift */; };
+		192945DE2BEF06E9004782C8 /* CoinListResponse.json in Resources */ = {isa = PBXBuildFile; fileRef = 192945DD2BEF06E9004782C8 /* CoinListResponse.json */; };
+		192945E02BEF06FD004782C8 /* CoinDetailResponse.json in Resources */ = {isa = PBXBuildFile; fileRef = 192945DF2BEF06FD004782C8 /* CoinDetailResponse.json */; };
+		192945E22BEF09E8004782C8 /* HomeWorkerSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192945E12BEF09E8004782C8 /* HomeWorkerSpy.swift */; };
 		19BDCFE42BEA7B7C007E1399 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */; };
 		19BDCFE62BEA7B7C007E1399 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */; };
 		19BDCFE82BEA7B7C007E1399 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE72BEA7B7C007E1399 /* ViewController.swift */; };
 		19BDCFED2BEA7B7E007E1399 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 19BDCFEC2BEA7B7E007E1399 /* Assets.xcassets */; };
 		19BDCFF02BEA7B7E007E1399 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 19BDCFEF2BEA7B7E007E1399 /* Base */; };
-		19BDCFFB2BEA7B7E007E1399 /* CoincidenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFFA2BEA7B7E007E1399 /* CoincidenceTests.swift */; };
 		19BDD0052BEA7B7E007E1399 /* CoincidenceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0042BEA7B7E007E1399 /* CoincidenceUITests.swift */; };
 		19BDD0072BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0062BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift */; };
 		19BDD01D2BEA98A5007E1399 /* Home.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19BDD0162BEA98A5007E1399 /* Home.storyboard */; };
@@ -61,6 +66,13 @@
 		190869322BEC1B4D001EB686 /* DetailModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailModels.swift; sourceTree = "<group>"; };
 		190869332BEC1B4D001EB686 /* DetailWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailWorker.swift; sourceTree = "<group>"; };
 		190869342BEC1B4D001EB686 /* DetailRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailRouter.swift; sourceTree = "<group>"; };
+		1920BA8E2BEF00F50000566B /* HomeViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewControllerTests.swift; sourceTree = "<group>"; };
+		1920BA912BEF01490000566B /* HomeRouterSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRouterSpy.swift; sourceTree = "<group>"; };
+		192945D92BEF01E7004782C8 /* XCTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = XCTestPlan.xctestplan; path = CoincidenceTests/XCTestPlan.xctestplan; sourceTree = SOURCE_ROOT; };
+		192945DA2BEF06BF004782C8 /* MockService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockService.swift; sourceTree = "<group>"; };
+		192945DD2BEF06E9004782C8 /* CoinListResponse.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CoinListResponse.json; sourceTree = "<group>"; };
+		192945DF2BEF06FD004782C8 /* CoinDetailResponse.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CoinDetailResponse.json; sourceTree = "<group>"; };
+		192945E12BEF09E8004782C8 /* HomeWorkerSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWorkerSpy.swift; sourceTree = "<group>"; };
 		19BDCFE02BEA7B7C007E1399 /* Coincidence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coincidence.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -69,7 +81,6 @@
 		19BDCFEF2BEA7B7E007E1399 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		19BDCFF12BEA7B7E007E1399 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		19BDCFF62BEA7B7E007E1399 /* CoincidenceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CoincidenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		19BDCFFA2BEA7B7E007E1399 /* CoincidenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincidenceTests.swift; sourceTree = "<group>"; };
 		19BDD0002BEA7B7E007E1399 /* CoincidenceUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CoincidenceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		19BDD0042BEA7B7E007E1399 /* CoincidenceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincidenceUITests.swift; sourceTree = "<group>"; };
 		19BDD0062BEA7B7E007E1399 /* CoincidenceUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincidenceUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -117,6 +128,33 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1920BA8D2BEF00DA0000566B /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				1920BA902BEF013C0000566B /* Spy */,
+				1920BA8E2BEF00F50000566B /* HomeViewControllerTests.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		1920BA902BEF013C0000566B /* Spy */ = {
+			isa = PBXGroup;
+			children = (
+				1920BA912BEF01490000566B /* HomeRouterSpy.swift */,
+				192945E12BEF09E8004782C8 /* HomeWorkerSpy.swift */,
+			);
+			path = Spy;
+			sourceTree = "<group>";
+		};
+		192945DC2BEF06D3004782C8 /* MockResponses */ = {
+			isa = PBXGroup;
+			children = (
+				192945DD2BEF06E9004782C8 /* CoinListResponse.json */,
+				192945DF2BEF06FD004782C8 /* CoinDetailResponse.json */,
+			);
+			path = MockResponses;
+			sourceTree = "<group>";
+		};
 		19A47D7E2BEBD4A000347CBD /* Configurations */ = {
 			isa = PBXGroup;
 			children = (
@@ -170,7 +208,10 @@
 		19BDCFF92BEA7B7E007E1399 /* CoincidenceTests */ = {
 			isa = PBXGroup;
 			children = (
-				19BDCFFA2BEA7B7E007E1399 /* CoincidenceTests.swift */,
+				192945DC2BEF06D3004782C8 /* MockResponses */,
+				192945D92BEF01E7004782C8 /* XCTestPlan.xctestplan */,
+				192945DA2BEF06BF004782C8 /* MockService.swift */,
+				1920BA8D2BEF00DA0000566B /* Home */,
 			);
 			path = CoincidenceTests;
 			sourceTree = "<group>";
@@ -359,6 +400,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				192945E02BEF06FD004782C8 /* CoinDetailResponse.json in Resources */,
+				192945DE2BEF06E9004782C8 /* CoinListResponse.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -399,7 +442,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				19BDCFFB2BEA7B7E007E1399 /* CoincidenceTests.swift in Sources */,
+				1920BA8F2BEF00F50000566B /* HomeViewControllerTests.swift in Sources */,
+				1920BA922BEF01490000566B /* HomeRouterSpy.swift in Sources */,
+				192945DB2BEF06BF004782C8 /* MockService.swift in Sources */,
+				192945E22BEF09E8004782C8 /* HomeWorkerSpy.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

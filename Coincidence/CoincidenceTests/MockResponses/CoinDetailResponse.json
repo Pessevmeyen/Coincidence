@@ -1,0 +1,121 @@
+{
+  "status" : "success",
+  "data" : {
+    "coin" : {
+      "rank" : 1,
+      "color" : "#f7931A",
+      "tier" : 1,
+      "contractAddresses" : [
+
+      ],
+      "websiteUrl" : "https:\/\/bitcoin.org",
+      "numberOfExchanges" : 116,
+      "fullyDilutedMarketCap" : "1278640974184",
+      "tags" : [
+        "layer-1",
+        "proof-of-work"
+      ],
+      "sparkline" : [
+        "62821.78167899431",
+        "62878.25591152",
+        "62881.044270011684",
+        "62910.840213328585",
+        "62800.235059800565",
+        "62902.56173288036",
+        "63174.62467213197",
+        "62969.33176688974",
+        "62982.615041007506",
+        "63010.0706114303",
+        "63020.27936476365",
+        "63207.76705336302",
+        "62964.25964550045",
+        "62208.69818638001",
+        "61026.40778292193",
+        "60938.796458920726",
+        "60596.54318818922",
+        "60473.37900985716",
+        "60694.44856867849",
+        "60714.05584956018",
+        "60575.834656945364",
+        "60783.517899476916",
+        "60924.407040246224",
+        "60811.12892364149"
+      ],
+      "btcPrice" : "1",
+      "uuid" : "Qwsogvtv82FCd",
+      "listedAt" : 1330214400,
+      "links" : [
+        {
+          "name" : "bitcoin.org",
+          "type" : "website",
+          "url" : "https:\/\/bitcoin.org"
+        },
+        {
+          "name" : "bitcoinmagazine.com",
+          "url" : "https:\/\/bitcoinmagazine.com\/",
+          "type" : "website"
+        },
+        {
+          "name" : "bitcointalk.org",
+          "url" : "https:\/\/bitcointalk.org\/",
+          "type" : "bitcointalk"
+        },
+        {
+          "name" : "blockchain.com",
+          "url" : "https:\/\/www.blockchain.com\/explorer",
+          "type" : "explorer"
+        },
+        {
+          "name" : "bitcoin\/bitcoin",
+          "url" : "https:\/\/github.com\/bitcoin\/bitcoin",
+          "type" : "github"
+        },
+        {
+          "name" : "r\/bitcoin",
+          "url" : "https:\/\/www.reddit.com\/r\/bitcoin\/",
+          "type" : "reddit"
+        },
+        {
+          "name" : "Bitcoin_Magazine",
+          "url" : "https:\/\/t.me\/Bitcoin_Magazine",
+          "type" : "telegram"
+        },
+        {
+          "name" : "bitcoin",
+          "url" : "https:\/\/t.me\/bitcoin",
+          "type" : "telegram"
+        },
+        {
+          "name" : "Bitcoin Whitepaper",
+          "url" : "https:\/\/bitcoin.org\/bitcoin.pdf",
+          "type" : "whitepaper"
+        }
+      ],
+      "name" : "Bitcoin",
+      "priceAt" : 1715392380,
+      "supply" : {
+        "circulating" : "19696656",
+        "confirmed" : true,
+        "supplyAt" : 1715392441,
+        "max" : "21000000",
+        "total" : "19696656"
+      },
+      "iconUrl" : "https:\/\/cdn.coinranking.com\/bOabBYkcX\/bitcoin_btc.svg",
+      "change" : "-3.10",
+      "symbol" : "BTC",
+      "marketCap" : "1199283400762",
+      "allTimeHigh" : {
+        "price" : "73646.0632562494",
+        "timestamp" : 1710400080
+      },
+      "hasContent" : true,
+      "lowVolume" : false,
+      "coinrankingUrl" : "https:\/\/coinranking.com\/coin\/Qwsogvtv82FCd+bitcoin-btc",
+      "24hVolume" : "25247254899",
+      "price" : "60887.665437322044",
+      "numberOfMarkets" : 3120,
+      "notices" : null,
+      "description" : "Bitcoin is a digital currency with a finite supply, allowing users to send\/receive money without a central bank\/government, often nicknamed \"Digital Gold\"."
+    }
+  }
+}
