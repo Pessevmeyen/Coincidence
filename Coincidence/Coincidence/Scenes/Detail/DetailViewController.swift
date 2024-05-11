@@ -58,8 +58,8 @@ extension DetailViewController: DetailDisplayLogic {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             title = viewModel.title
+            router?.routeToDetail(viewModel.viewModel, candleData: viewModel.candleData)
         }
-        router?.routeToDetail(viewModel.viewModel, candleData: viewModel.candleData)
     }
 
     func displayWarning(errorModel: Detail.Warning.ViewModel) {

@@ -13,12 +13,8 @@ protocol HomeBusinessLogic: AnyObject {
     func fetchUIElements()
     func fetchCoinList()
     func fetchSortItems()
-    func sortAsPrice(request: Home.SortType.Request)
-    func sortAsMarketCap(request: Home.SortType.Request)
-    func sortAs24HVolume(request: Home.SortType.Request)
-    func sortAsChange(request: Home.SortType.Request)
-    func sortAsListedAt(request: Home.SortType.Request)
     func navigateToDetail(request: Home.Navigate.Request)
+    func sortItems(request: Home.SortType.Request)
 }
 
 protocol HomeDataStore: AnyObject {
@@ -56,107 +52,52 @@ final class HomeInteractor: HomeBusinessLogic, HomeDataStore {
     }
 
     func fetchSortItems() {
-        presenter?.presentSortItems()
+        presenter?.presentItems()
     }
-
 
     func navigateToDetail(request: Home.Navigate.Request) {
         id = coinListResponse?.coins?[request.index].uuid
         presenter?.presentDetail()
     }
-}
 
-extension HomeInteractor {
-    func sortAsPrice(request: Home.SortType.Request) {
-        var coins = coinListResponse?.coins
+    func sortItems(request: Home.SortType.Request) {
+        guard var coins = coinListResponse?.coins else { return }
+        var isHighToLow: Bool?
+        var buttonTitle = request.type.buttonTitle
 
-        if request.isHigherToLower {
-            coins?.sort(by: { (Double($0.price.stringValue) ?? .zero) > (Double($1.price.stringValue) ?? .zero) })
-        } else {
-            coins?.sort(by: { (Double($0.price.stringValue) ?? .zero) < (Double($1.price.stringValue) ?? .zero) })
+        switch request.type {
+        case .price(let isHigherToLower):
+            isHighToLow = isHigherToLower
+            coins.sort(by: {
+                isHigherToLower ? (Double($0.price.stringValue) ?? .zero) > (Double($1.price.stringValue) ?? .zero) : (Double($0.price.stringValue) ?? .zero) < (Double($1.price.stringValue) ?? .zero)
+            })
+        case .marketCap(let isHigherToLower):
+            isHighToLow = isHigherToLower
+            coins.sort(by: {
+                isHigherToLower ? $0.marketCap.stringValue > $1.marketCap.stringValue : $0.marketCap.stringValue < $1.marketCap.stringValue
+            })
+        case .volume(let isHigherToLower):
+            isHighToLow = isHigherToLower
+            coins.sort(by: {
+                isHigherToLower ? (Double($0.the24HVolume.stringValue) ?? .zero) > (Double($1.the24HVolume.stringValue) ?? .zero) : (Double($0.the24HVolume.stringValue) ?? .zero) < (Double($1.the24HVolume.stringValue) ?? .zero)
+            })
+        case .change(let isHigherToLower):
+            isHighToLow = isHigherToLower
+            coins.sort(by: {
+                isHigherToLower ? $0.change.stringValue > $1.change.stringValue : $0.change.stringValue < $1.change.stringValue
+            })
+        case .listed(let isHigherToLower):
+            isHighToLow = isHigherToLower
+            coins.sort(by: {
+                isHigherToLower ? $0.listedAt.intValue > $1.listedAt.intValue : $0.listedAt.intValue < $1.listedAt.intValue
+            })
         }
 
         presenter?.presentFilteredCoins(
             response: .init(
-                buttonTitle: "Price", 
-                coins: coins ?? [],
-                isHigherToLower: request.isHigherToLower
-            )
-        )
-    }
-
-    func sortAsMarketCap(request: Home.SortType.Request) {
-        var coins = coinListResponse?.coins
-
-        if request.isHigherToLower {
-            coins?.sort(by: { $0.marketCap.stringValue > $1.marketCap.stringValue })
-        } else {
-            coins?.sort(by: { $0.marketCap.stringValue < $1.marketCap.stringValue })
-        }
-
-        presenter?.presentFilteredCoins(
-            response: .init(
-                buttonTitle: "Market Cap",
-                coins: coins ?? [],
-                isHigherToLower: request.isHigherToLower
-            )
-        )
-    }
-
-    func sortAs24HVolume(request: Home.SortType.Request) {
-        var coins = coinListResponse?.coins
-
-        if request.isHigherToLower {
-            coins?.sort(
-                by: { Double($0.the24HVolume.stringValue) ?? .zero > Double($1.the24HVolume.stringValue) ?? .zero }
-            )
-        } else {
-            coins?.sort(
-                by: { Double($0.the24HVolume.stringValue) ?? .zero < Double($1.the24HVolume.stringValue) ?? .zero }
-            )
-        }
-
-        presenter?.presentFilteredCoins(
-            response: .init(
-                buttonTitle: "24h Volume",
-                coins: coins ?? [],
-                isHigherToLower: request.isHigherToLower
-            )
-        )
-    }
-
-    func sortAsChange(request: Home.SortType.Request) {
-        var coins = coinListResponse?.coins
-
-        if request.isHigherToLower {
-            coins?.sort(by: { $0.change.stringValue > $1.change.stringValue })
-        } else {
-            coins?.sort(by: { $0.change.stringValue < $1.change.stringValue })
-        }
-
-        presenter?.presentFilteredCoins(
-            response: .init(
-                buttonTitle: "Change",
-                coins: coins ?? [],
-                isHigherToLower: request.isHigherToLower
-            )
-        )
-    }
-
-    func sortAsListedAt(request: Home.SortType.Request) {
-        var coins = coinListResponse?.coins
-
-        if request.isHigherToLower {
-            coins?.sort(by: { $0.listedAt.intValue > $1.listedAt.intValue })
-        } else {
-            coins?.sort(by: { $0.listedAt.intValue < $1.listedAt.intValue })
-        }
-
-        presenter?.presentFilteredCoins(
-            response: .init(
-                buttonTitle: "Listed At",
-                coins: coins ?? [],
-                isHigherToLower: request.isHigherToLower
+                buttonTitle: buttonTitle,
+                coins: coins,
+                isHigherToLower: isHighToLow.boolValue
             )
         )
     }
