@@ -61,34 +61,33 @@ final class HomeInteractor: HomeBusinessLogic, HomeDataStore {
     }
 
     func sortItems(request: Home.SortType.Request) {
-        guard var coins = coinListResponse?.coins else { return }
         var isHighToLow: Bool?
-        var buttonTitle = request.type.buttonTitle
+        let buttonTitle = request.type.buttonTitle
 
         switch request.type {
         case .price(let isHigherToLower):
             isHighToLow = isHigherToLower
-            coins.sort(by: {
+            coinListResponse?.coins?.sort(by: {
                 isHigherToLower ? (Double($0.price.stringValue) ?? .zero) > (Double($1.price.stringValue) ?? .zero) : (Double($0.price.stringValue) ?? .zero) < (Double($1.price.stringValue) ?? .zero)
             })
         case .marketCap(let isHigherToLower):
             isHighToLow = isHigherToLower
-            coins.sort(by: {
+            coinListResponse?.coins?.sort(by: {
                 isHigherToLower ? $0.marketCap.stringValue > $1.marketCap.stringValue : $0.marketCap.stringValue < $1.marketCap.stringValue
             })
         case .volume(let isHigherToLower):
             isHighToLow = isHigherToLower
-            coins.sort(by: {
+            coinListResponse?.coins?.sort(by: {
                 isHigherToLower ? (Double($0.the24HVolume.stringValue) ?? .zero) > (Double($1.the24HVolume.stringValue) ?? .zero) : (Double($0.the24HVolume.stringValue) ?? .zero) < (Double($1.the24HVolume.stringValue) ?? .zero)
             })
         case .change(let isHigherToLower):
             isHighToLow = isHigherToLower
-            coins.sort(by: {
+            coinListResponse?.coins?.sort(by: {
                 isHigherToLower ? $0.change.stringValue > $1.change.stringValue : $0.change.stringValue < $1.change.stringValue
             })
         case .listed(let isHigherToLower):
             isHighToLow = isHigherToLower
-            coins.sort(by: {
+            coinListResponse?.coins?.sort(by: {
                 isHigherToLower ? $0.listedAt.intValue > $1.listedAt.intValue : $0.listedAt.intValue < $1.listedAt.intValue
             })
         }
@@ -96,7 +95,7 @@ final class HomeInteractor: HomeBusinessLogic, HomeDataStore {
         presenter?.presentFilteredCoins(
             response: .init(
                 buttonTitle: buttonTitle,
-                coins: coins,
+                coins: coinListResponse?.coins ?? [],
                 isHigherToLower: isHighToLow.boolValue
             )
         )
