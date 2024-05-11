@@ -1,0 +1,45 @@
+{
+  "configurations" : [
+    {
+      "id" : "078781FF-2753-4FC3-AC01-373B7E693F93",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:API",
+        "identifier" : "APITests",
+        "name" : "APITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Coincidence.xcodeproj",
+        "identifier" : "19BDCFF52BEA7B7E007E1399",
+        "name" : "CoincidenceTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Components",
+        "identifier" : "ComponentsTests",
+        "name" : "ComponentsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Extensions",
+        "identifier" : "ExtensionsTests",
+        "name" : "ExtensionsTests"
+      }
+    }
+  ],
+  "version" : 1
+}

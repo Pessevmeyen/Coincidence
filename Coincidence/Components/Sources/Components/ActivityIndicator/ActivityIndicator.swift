@@ -11,7 +11,7 @@ import UIKit
 public final class ActivityIndicator {
     public static let shared = ActivityIndicator()
 
-    private var isShowing = false
+    var isShowing = false
 
     private var activityIndicator: UIActivityIndicatorView? = nil
 

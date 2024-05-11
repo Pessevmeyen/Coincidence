@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 public struct DetailView: View {
     public init(viewModel: DetailViewModel, candleData: [ChartGraphModel]) {
         self.viewModel = viewModel
@@ -48,30 +47,38 @@ public struct DetailView: View {
     }
 
     @ViewBuilder private var pricesView: some View {
-        HStack {
-            currentPriceVStack
-            Spacer()
-            highLowVStack
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .stroke(Color.black, lineWidth: 1)
+                .background(Color.clear)
+                .cornerRadius(24)
+                .background(RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+                .shadow(radius: 24))
+                .padding([.leading, .trailing], 12)
+                .frame(height: 100)
+
+            HStack {
+                currentPriceVStack
+                Spacer()
+                highLowVStack
+            }
+            .padding([.top, .leading, .trailing], 12)
         }
-        .background(RoundedRectangle(cornerRadius: 24)
-        .fill(Color.white)
-        .shadow(radius: 24))
-        .padding([.top, .leading, .trailing], 24)
     }
 
     @ViewBuilder private var currentPriceVStack: some View {
         VStack(alignment: .leading) {
             Text("Current Price")
                 .foregroundColor(Color.black)
-                .font(.system(size: 18, weight: .regular, design: .default))
+                .font(.system(size: 18, weight: .bold, design: .default))
             Text(viewModel.price)
                 .foregroundColor(Color.black)
                 .font(.system(size: 18, weight: .regular, design: .default))
             Text(viewModel.change)
                 .foregroundColor(viewModel.change.contains("-") ? .red : .green)
-                .font(.system(size: 14, weight: .medium, design: .default))
+                .font(.system(size: 12, weight: .medium, design: .default))
         }
-        .frame(alignment: .leading)
         .padding(.leading, 12)
     }
 
@@ -79,13 +86,12 @@ public struct DetailView: View {
         VStack(alignment: .trailing) {
             Text("High: \(String(viewModel.highValue).formatAsCurrency().stringValue)")
                 .foregroundColor(Color.green)
-                .font(.system(size: 18, weight: .medium, design: .default))
+                .font(.system(size: 16, weight: .medium, design: .default))
             Text("Low: \(String(viewModel.lowValue).formatAsCurrency().stringValue)")
                 .font(.system(size: 16, weight: .medium, design: .default))
                 .foregroundStyle(.red)
         }
-        .padding()
-        .frame(alignment: .trailing)
+        .padding(.trailing, 12)
     }
 
     @ViewBuilder var infoView: some View {
@@ -144,10 +150,17 @@ public struct DetailView: View {
                 ForEach((0..<viewModel.sparkline.count).reversed(), id: \.self) { index in
                     HStack {
                         Text(viewModel.hours[index])
+                            .font(.system(size: 14, weight: .medium, design: .default))
                         Spacer()
                         Text(String(viewModel.sparkline[index]).formatAsCurrency().stringValue)
+                            .font(.system(size: 14, weight: .medium, design: .default))
                     }
-                    .padding()
+                    .padding([.leading, .trailing], 24)
+                    .padding([.top, .bottom], 6)
+
+                    RoundedRectangle(cornerRadius: 0)
+                        .frame(width: UIScreen.main.bounds.width * 0.75 , height: 1)
+                        .background(.black)
                 }
             }
             .padding()
@@ -211,6 +224,27 @@ public struct DetailView: View {
     }
 }
 
-//#Preview {
-//    DetailView(viewModel: .init(uuid: "", symbol: "", name: "", price: "", listedAt: 0, change: "", last24HVolume: "", sparkline: []))
-//}
+#Preview {
+    DetailView(
+        viewModel: .init(
+            uuid: "",
+            symbol: "",
+            name: "",
+            price: "",
+            listedAt: .zero,
+            change: "",
+            last24HVolume: "",
+            sparkline: [],
+            description: "",
+            highValue: .zero,
+            lowValue: .zero,
+            rank: .zero,
+            icon: "",
+            links: [],
+            hours: [],
+            allTimeHighPrice: "",
+            allTimeHighDate: ""
+        ),
+        candleData: []
+    )
+}
