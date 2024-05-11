@@ -43,7 +43,8 @@ final class DetailPresenter: DetailPresentationLogic {
             links: coin?.links ?? [],
             hours: generateHourArray(),
             allTimeHighPrice: (allTimeHigh?.price?.formatAsCurrency()).stringValue,
-            allTimeHighDate: Date(timeIntervalSince1970: allTheTimeHighTimeInterval).string()
+            allTimeHighDate: Date(timeIntervalSince1970: allTheTimeHighTimeInterval).string(),
+            color: (coin?.color).stringValue
         )
 
         var candleDataArray: [ChartGraphModel] = []
