@@ -13,7 +13,7 @@ protocol HomeDisplayLogic: AnyObject {
     func displayCoins(viewModel: Home.Coins.ViewModel)
     func displaySortItems(viewModel: Home.SortItems.ViewModel)
     func displayItem(viewModel: Home.SortType.ViewModel)
-    func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel)
+    func displaySortedCoins(viewModel: Home.SortedCoin.ViewModel)
     func displayDetail()
     func displayWarning(errorModel: Home.Warning.ViewModel)
 }
@@ -134,7 +134,7 @@ extension HomeViewController: HomeDisplayLogic {
         interactor?.sortItems(request: .init(type: viewModel.type))
     }
 
-    func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel) {
+    func displaySortedCoins(viewModel: Home.SortedCoin.ViewModel) {
         configureButton(title: viewModel.buttonTitle, imageName: viewModel.imageName)
         self.viewModel?.items = viewModel.items
         tableView.reloadData()

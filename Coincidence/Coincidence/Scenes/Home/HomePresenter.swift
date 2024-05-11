@@ -105,7 +105,7 @@ final class HomePresenter: HomePresentationLogic {
             )
         }
 
-        viewController?.displayFilteredCoins(
+        viewController?.displaySortedCoins(
             viewModel: .init(
                 buttonTitle: response.buttonTitle, 
                 items: viewModel,
