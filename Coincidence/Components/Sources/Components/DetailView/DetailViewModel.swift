@@ -26,6 +26,7 @@ public struct DetailViewModel {
     public let hours: [String]
     public let allTimeHighPrice: String
     public let allTimeHighDate: String
+    public let color: String
 
     public init(
         uuid: String,
@@ -44,7 +45,8 @@ public struct DetailViewModel {
         links: [Link],
         hours: [String],
         allTimeHighPrice: String,
-        allTimeHighDate: String
+        allTimeHighDate: String,
+        color: String
     ) {
         self.uuid = uuid
         self.symbol = symbol
@@ -63,5 +65,6 @@ public struct DetailViewModel {
         self.hours = hours
         self.allTimeHighPrice = allTimeHighPrice
         self.allTimeHighDate = allTimeHighDate
+        self.color = color
     }
 }

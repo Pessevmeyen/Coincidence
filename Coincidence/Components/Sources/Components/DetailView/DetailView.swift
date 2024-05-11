@@ -152,7 +152,7 @@ public struct DetailView: View {
                         Text(viewModel.hours[index])
                             .font(.system(size: 14, weight: .medium, design: .default))
                         Spacer()
-                        Text(String(viewModel.sparkline[index]).formatAsCurrency().stringValue)
+                        Text(String(viewModel.sparkline.reversed()[index]).formatAsCurrency().stringValue)
                             .font(.system(size: 14, weight: .medium, design: .default))
                     }
                     .padding([.leading, .trailing], 24)
@@ -179,7 +179,8 @@ public struct DetailView: View {
         ChartGraph(
             candleData: candleData,
             lowValue: viewModel.lowValue,
-            highValue: viewModel.highValue
+            highValue: viewModel.highValue,
+            color: viewModel.color
         )
 
         HStack {
@@ -243,7 +244,8 @@ public struct DetailView: View {
             links: [],
             hours: [],
             allTimeHighPrice: "",
-            allTimeHighDate: ""
+            allTimeHighDate: "",
+            color: ""
         ),
         candleData: []
     )

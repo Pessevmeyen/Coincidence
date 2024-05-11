@@ -9,7 +9,7 @@ import Foundation
 
 public struct CoinListResponse: Decodable {
     public let stats: Stats?
-    public let coins: [Coin]?
+    public var coins: [Coin]?
 }
 
 // MARK: - Coin
