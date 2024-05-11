@@ -16,7 +16,6 @@ enum Home {
             let title: String
             let headerTitle: String
             let initialButtonTitle: String
-            let imageName: String
         }
     }
 
@@ -27,6 +26,7 @@ enum Home {
 
         struct ViewModel {
             var items: [CoinViewModel]
+            let imageName: String
         }
     }
 
