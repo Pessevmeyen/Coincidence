@@ -113,12 +113,12 @@ extension HomeViewController: HomeDisplayLogic {
         title = viewModel.title
         headerTitle.text = viewModel.headerTitle
         sortingButton.layer.cornerRadius = sortingButton.frame.height / 2
-        configureButton(title: "", imageName: viewModel.imageName)
     }
 
     func displayCoins(viewModel: Home.Coins.ViewModel) {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
+            configureButton(title: "", imageName: viewModel.imageName)
             refreshControl.endRefreshing()
             self.viewModel = viewModel
             tableView.reloadData()

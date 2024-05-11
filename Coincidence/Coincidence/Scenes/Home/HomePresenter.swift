@@ -27,8 +27,7 @@ final class HomePresenter: HomePresentationLogic {
             viewModel: .init(
                 title: Constants.Home.homeTitle,
                 headerTitle: Constants.Home.headerTitle,
-                initialButtonTitle: Constants.Home.sortTitle,
-                imageName: "line.3.horizontal.decrease.circle"
+                initialButtonTitle: Constants.Home.sortTitle
             )
         )
     }
@@ -54,7 +53,8 @@ final class HomePresenter: HomePresentationLogic {
 
         viewController?.displayCoins(
             viewModel: .init(
-                items: items
+                items: items,
+                imageName: "line.3.horizontal.decrease.circle"
             )
         )
     }
