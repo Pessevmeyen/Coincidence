@@ -7,22 +7,7 @@
 
 import Foundation
 
-public struct CoinDetailResponse: Codable {
-    public let status: String?
-    public let data: DataClass?
-
-    public init(status: String? = nil, data: DataClass? = nil) {
-        self.status = status
-        self.data = data
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case status
-        case data
-    }
-}
-
-public struct DataClass: Codable {
+public struct CoinDetailResponse: Decodable {
     public let coin: CoinDetail?
 
     enum CodingKeys: String, CodingKey {
@@ -30,7 +15,7 @@ public struct DataClass: Codable {
     }
 }
 
-public struct CoinDetail: Codable {
+public struct CoinDetail: Decodable {
     public let uuid: String?
     public let symbol: String?
     public let name: String?
@@ -95,20 +80,31 @@ public struct CoinDetail: Codable {
 }
 
 // MARK: - AllTimeHigh
-public struct AllTimeHigh: Codable {
+public struct AllTimeHigh: Decodable {
+    public init(price: String? = nil, timestamp: Int? = nil) {
+        self.price = price
+        self.timestamp = timestamp
+    }
+    
     public let price: String?
     public let timestamp: Int?
 }
 
 // MARK: - Link
-public struct Link: Codable {
+public struct Link: Decodable, Hashable {
     public let name: String?
     public let type: String?
     public let url: String?
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(name)
+        hasher.combine(type)
+        hasher.combine(url)
+    }
 }
 
 // MARK: - Supply
-public struct Supply: Codable {
+public struct Supply: Decodable {
     public let confirmed: Bool?
     public let supplyAt: Int?
     public let max: String?

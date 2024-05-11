@@ -7,19 +7,14 @@
 
 import Foundation
 
-public struct CoinListResponse: Codable {
-    public let status: String?
-    public let data: ResponseData?
-}
-
 // MARK: - DataClass
-public struct ResponseData: Codable {
+public struct CoinListResponse: Decodable {
     public let stats: Stats?
     public let coins: [Coin]?
 }
 
 // MARK: - Coin
-public struct Coin: Codable {
+public struct Coin: Decodable {
     public let uuid: String?
     public let symbol: String?
     public let name: String?
@@ -60,7 +55,7 @@ public struct Coin: Codable {
 }
 
 // MARK: - Stats
-public struct Stats: Codable {
+public struct Stats: Decodable {
     public let total: Int?
     public let totalCoins: Int?
     public let totalMarkets: Int?
