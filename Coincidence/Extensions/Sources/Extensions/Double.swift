@@ -7,13 +7,22 @@
 
 import Foundation
 
+/// An extension providing a computed property for converting an optional `Double` value to a non-optional `Double`.
 public extension Double? {
+    /// Returns the underlying `Double` value if it exists, otherwise returns `0.0`.
     var doubleValue: Double {
         self ?? .zero
     }
 }
 
+/// An extension providing utility methods for working with `Double` values.
 public extension Double {
+    /// Calculates the change in price based on the current price and the change rate.
+    ///
+    /// - Parameters:
+    ///   - currentPrice: The current price as a string.
+    ///   - change: The change rate as a string.
+    /// - Returns: The calculated change in price.
     func calculateChange(currentPrice: String, change: String) -> Double {
         if change.contains("-") {
             let currentPrice = Double(currentPrice) ?? .zero

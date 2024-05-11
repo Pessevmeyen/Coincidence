@@ -36,7 +36,6 @@
 		19BDD0212BEA98A5007E1399 /* HomeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01A2BEA98A5007E1399 /* HomeModels.swift */; };
 		19BDD0222BEA98A5007E1399 /* HomeWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01B2BEA98A5007E1399 /* HomeWorker.swift */; };
 		19BDD0232BEA98A5007E1399 /* HomeRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD01C2BEA98A5007E1399 /* HomeRouter.swift */; };
-		19BDD0252BEA9AD8007E1399 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19BDD0242BEA9AD8007E1399 /* Main.storyboard */; };
 		19BDD0282BEA9C8C007E1399 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDD0272BEA9C8C007E1399 /* Constants.swift */; };
 		19BDD02D2BEAA9D0007E1399 /* Components in Frameworks */ = {isa = PBXBuildFile; productRef = 19BDD02C2BEAA9D0007E1399 /* Components */; };
 		19BDD02F2BEAA9D0007E1399 /* Extensions in Frameworks */ = {isa = PBXBuildFile; productRef = 19BDD02E2BEAA9D0007E1399 /* Extensions */; };
@@ -95,7 +94,6 @@
 		19BDD01A2BEA98A5007E1399 /* HomeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModels.swift; sourceTree = "<group>"; };
 		19BDD01B2BEA98A5007E1399 /* HomeWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWorker.swift; sourceTree = "<group>"; };
 		19BDD01C2BEA98A5007E1399 /* HomeRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRouter.swift; sourceTree = "<group>"; };
-		19BDD0242BEA9AD8007E1399 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = Main.storyboard; path = ../../../../.Trash/Main.storyboard; sourceTree = "<group>"; };
 		19BDD0272BEA9C8C007E1399 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		19BDD0292BEAA1E9007E1399 /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
 		19BDD02A2BEAA675007E1399 /* Components */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Components; sourceTree = "<group>"; };
@@ -218,7 +216,6 @@
 				19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */,
 				19CAB4C92BEABEF90035BA01 /* Helpers */,
 				19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */,
-				19BDD0242BEA9AD8007E1399 /* Main.storyboard */,
 				19BDCFEC2BEA7B7E007E1399 /* Assets.xcassets */,
 				19BDCFEE2BEA7B7E007E1399 /* LaunchScreen.storyboard */,
 				19BDCFF12BEA7B7E007E1399 /* Info.plist */,
@@ -414,7 +411,6 @@
 				19BDCFF02BEA7B7E007E1399 /* Base in Resources */,
 				19BDD01D2BEA98A5007E1399 /* Home.storyboard in Resources */,
 				190869352BEC1B4D001EB686 /* Detail.storyboard in Resources */,
-				19BDD0252BEA9AD8007E1399 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
