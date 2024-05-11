@@ -8,11 +8,18 @@
 import SwiftUI
 import Charts
 
+/// A SwiftUI view for displaying a chart graph with candle data.
 public struct ChartGraph: View {
+    /// An array of `ChartGraphModel` representing the candle data.
     public var candleData: [ChartGraphModel]
+
+    /// The lowest value of the chart's y-axis.
     public var lowValue: Double
+
+    /// The highest value of the chart's y-axis.
     public var highValue: Double
 
+    /// A view representing the body of the `ChartGraph`.
     public var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24)
@@ -23,8 +30,11 @@ public struct ChartGraph: View {
                 .padding()
 
             VStack {
+                // Display the chart using the Chart view
                 Chart {
+                    // Iterate over the candle data and create chart elements for each item
                     ForEach(candleData) { item in
+                        // Display a rectangle mark representing the candle data
                         RectangleMark(
                             xStart: .value("Rect Start Width", 0),
                             xEnd: .value("Rect End Width", 24),
@@ -33,31 +43,20 @@ public struct ChartGraph: View {
                         )
                         .opacity(0.2)
 
-
+                        // Display a point mark representing the candle data
                         PointMark(
                             x: .value("X", item.time),
                             y: .value("Y", item.sparkline)
                         ).foregroundStyle(Color.orange)
                     }
                 }
+                // Set the y-axis scale of the chart
                 .chartYScale(domain: (lowValue * 0.99)...(highValue * 1.01))
             }
             .padding(.all, 48)
             .frame(height: 400)
         }
     }
-}
-
-public struct ChartGraphModel: Identifiable {
-    public init(id: String = UUID().uuidString, sparkline: Double, time: Int) {
-        self.id = id
-        self.sparkline = sparkline
-        self.time = time
-    }
-
-    public var id = UUID().uuidString
-    public let sparkline: Double
-    public let time: Int
 }
 
 #Preview {
