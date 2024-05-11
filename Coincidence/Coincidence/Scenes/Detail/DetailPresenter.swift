@@ -1,0 +1,97 @@
+//
+//  DetailPresenter.swift
+//  Coincidence
+//
+//  Created by Furkan Eruçar on 8.05.2024.
+//
+
+import Foundation
+import Components
+
+protocol DetailPresentationLogic: AnyObject {
+    func presentCoinDetail(response: Detail.Fetch.Response)
+    func presentWarning(response: Detail.Warning.Response)
+}
+
+final class DetailPresenter: DetailPresentationLogic {
+    
+    weak var viewController: DetailDisplayLogic?
+    
+    func presentCoinDetail(response: Detail.Fetch.Response) {
+        let coin = response.model.coin
+        let change = ((coin?.change).stringValue + "%")
+        let changeAsAmount = Double().calculateChange(currentPrice: coin?.price ?? "", change: coin?.change ?? "")
+        let detailChange = "\(change) (\(String(changeAsAmount).formatAsCurrency().stringValue))"
+        let sparkLine = coin?.sparkline?.compactMap { Double($0 ?? "") } ?? []
+        let allTimeHigh = coin?.allTimeHigh
+        let allTheTimeHighTimeInterval = TimeInterval((allTimeHigh?.timestamp).intValue)
+
+        let viewModel = DetailViewModel(
+            uuid: (coin?.uuid).stringValue,
+            symbol: (coin?.symbol).stringValue,
+            name: (coin?.name).stringValue,
+            price: (coin?.price?.formatAsCurrency()).stringValue,
+            listedAt: (coin?.listedAt).intValue,
+            change: detailChange,
+            last24HVolume: (coin?.the24HVolume).stringValue,
+            sparkline: coin?.sparkline?.compactMap { Double($0 ?? "") } ?? [],
+            description: (coin?.description).stringValue,
+            highValue: sparkLine.sorted().last.doubleValue,
+            lowValue: sparkLine.sorted().first.doubleValue,
+            rank: (coin?.rank).intValue,
+            icon: (coin?.iconURL).stringValue,
+            links: coin?.links ?? [],
+            hours: generateHourArray(),
+            allTimeHighPrice: (allTimeHigh?.price?.formatAsCurrency()).stringValue,
+            allTimeHighDate: Date(timeIntervalSince1970: allTheTimeHighTimeInterval).string(),
+            color: (coin?.color).stringValue
+        )
+
+        var candleDataArray: [ChartGraphModel] = []
+        for i in 0..<sparkLine.count {
+            let candleData = ChartGraphModel(sparkline: sparkLine[i], time: i)
+            candleDataArray.append(candleData)
+        }
+
+        viewController?.displayUIElements(
+            viewModel: .init(
+                title: (coin?.symbol).stringValue,
+                viewModel: viewModel,
+                candleData: candleDataArray
+            )
+        )
+    }
+
+    func presentWarning(response: Detail.Warning.Response) {
+        viewController?.displayWarning(errorModel: .init(message: response.message))
+    }
+}
+
+extension DetailPresenter {
+    func generateHourArray() -> [String] {
+        var hourArray: [String] = []
+        let currentDate = Date()
+        let calendar = Calendar.current
+
+        guard let startDate = calendar.date(
+            bySettingHour: calendar.component(.hour, from: currentDate),
+            minute: 0,
+            second: 0,
+            of: currentDate
+        ) else { return hourArray }
+
+        var currentDateForLoop = startDate
+        for _ in 0..<24 {
+            let hourString = currentDateForLoop.string(with: .HHmm)
+            hourArray.append(hourString)
+
+            currentDateForLoop = calendar.date(
+                byAdding: .hour,
+                value: -1,
+                to: currentDateForLoop
+            ) ?? currentDateForLoop
+        }
+
+        return hourArray.reversed()
+    }
+}

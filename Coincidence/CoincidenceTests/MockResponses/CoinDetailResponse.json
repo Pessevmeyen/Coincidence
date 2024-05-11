@@ -1,0 +1,117 @@
+{
+  "coin" : {
+    "rank" : 4,
+    "color" : "#e8b342",
+    "tier" : 1,
+    "contractAddresses" : [
+      "bnb-beacon-chain\/",
+      "avalanche-c-chain\/0x264c1383EA520f73dd837F915ef3a732e204a493",
+      "ethereum\/0xb8c77482e45f1f44de1745f52c74426c631bdd52"
+    ],
+    "websiteUrl" : "https:\/\/www.binance.com\/?ref=35424440",
+    "numberOfExchanges" : 64,
+    "fullyDilutedMarketCap" : "87401719173",
+    "tags" : [
+      "exchange",
+      "staking",
+      "layer-1",
+      "altcoin"
+    ],
+    "sparkline" : [
+      "593.4979308972855",
+      "594.7344970338513",
+      "595.4193916689348",
+      "595.3203119516847",
+      "591.5891751626131",
+      "586.7249301257592",
+      "586.0320790303259",
+      "584.172102043186",
+      "586.05353222288",
+      "586.4038797200501",
+      "585.5505168010397",
+      "584.876889493826",
+      "586.3058966075621",
+      "586.3051466613063",
+      "586.6290733070725",
+      "588.1291154089299",
+      "583.8183478992547",
+      "583.5099600039168",
+      "583.1559761192924",
+      "584.5433165066216",
+      "586.3828413475046",
+      "586.485106017437",
+      "586.7402452947057",
+      "586.2914163302919"
+    ],
+    "btcPrice" : "0.009643421299984963",
+    "uuid" : "WcwrkfNI4FUAe",
+    "listedAt" : 1503014400,
+    "links" : [
+      {
+        "name" : "binance.com",
+        "url" : "https:\/\/www.binance.com\/?ref=35424440",
+        "type" : "website"
+      },
+      {
+        "name" : "binance",
+        "url" : "https:\/\/www.facebook.com\/binance",
+        "type" : "facebook"
+      },
+      {
+        "name" : "Binance",
+        "url" : "https:\/\/www.instagram.com\/Binance\/",
+        "type" : "instagram"
+      },
+      {
+        "name" : "binance",
+        "url" : "https:\/\/www.reddit.com\/r\/binance",
+        "type" : "reddit"
+      },
+      {
+        "name" : "BinanceExchange",
+        "url" : "https:\/\/t.me\/BinanceExchange",
+        "type" : "telegram"
+      },
+      {
+        "name" : "BinanceChinese",
+        "url" : "https:\/\/t.me\/BinanceChinese",
+        "type" : "telegram"
+      },
+      {
+        "name" : "binance_announcements",
+        "url" : "https:\/\/t.me\/binance_announcements",
+        "type" : "telegram"
+      },
+      {
+        "name" : "binance",
+        "url" : "https:\/\/twitter.com\/binance",
+        "type" : "twitter"
+      }
+    ],
+    "name" : "BNB",
+    "priceAt" : 1715423280,
+    "supply" : {
+      "circulating" : "148655352.64298397",
+      "confirmed" : true,
+      "supplyAt" : 1715386194,
+      "max" : null,
+      "total" : "148930232.1730123"
+    },
+    "iconUrl" : "https:\/\/cdn.coinranking.com\/B1N19L_dZ\/bnb.svg",
+    "change" : "-1.12",
+    "symbol" : "BNB",
+    "marketCap" : "87240402407",
+    "allTimeHigh" : {
+      "price" : "699.927095612492",
+      "timestamp" : 1620604800
+    },
+    "hasContent" : true,
+    "lowVolume" : false,
+    "coinrankingUrl" : "https:\/\/coinranking.com\/coin\/WcwrkfNI4FUAe+bnb-bnb",
+    "24hVolume" : "795339962",
+    "price" : "586.8635125195339",
+    "numberOfMarkets" : 381,
+    "notices" : null,
+    "description" : "Binance Coin (BNB) is a utility token used to pay for trading fees at a discounted rate on the Binance exchange, founded by Changpeng Zhao (CZ) in 2017."
+  }
+}
