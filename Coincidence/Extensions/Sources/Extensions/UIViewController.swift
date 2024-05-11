@@ -17,6 +17,9 @@ public extension UIViewController {
             action?()
         })
         )
-        present(alert, animated: true, completion: nil)
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            present(alert, animated: true, completion: nil)
+        }
     }
 }
