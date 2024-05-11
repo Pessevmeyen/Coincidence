@@ -41,7 +41,6 @@ public extension Networkable {
                     return .failure(NSError.generic)
                 }
             }
-
         } catch {
             return .failure(NSError.generic)
         }
