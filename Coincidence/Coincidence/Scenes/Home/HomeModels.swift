@@ -99,7 +99,7 @@ enum Home {
             case .change(let isHigherToLower):
                 return isHigherToLower ? "Change (Higher to Lower)" : "Change (Lower to Higher)"
             case .listed(let isHigherToLower):
-                return isHigherToLower ? "Listed At (Higher to Lower)" : "Listed At (Lower to Higher)"
+                return isHigherToLower ? "Listed At (Newest to Oldest)" : "Listed At (Oldest to Newest)"
             }
         }
 
