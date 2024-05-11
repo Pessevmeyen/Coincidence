@@ -7,7 +7,6 @@
 
 import Foundation
 
-// MARK: - DataClass
 public struct CoinListResponse: Decodable {
     public let stats: Stats?
     public let coins: [Coin]?

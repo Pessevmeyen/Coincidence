@@ -7,16 +7,21 @@
 
 import Foundation
 
-enum ContentType {
+/// An enumeration representing content types for HTTP requests.
+public enum ContentType {
+    /// The content type for JSON data.
     case json
-    case multipartFromData
 
-    var rawValue: String{
+    /// The content type for multipart form data.
+    case multipartFormData
+
+    /// Returns the string representation of the content type.
+    var rawValue: String {
         switch self {
         case .json:
-            "application/json"
-        case .multipartFromData:
-            ""
+            return "application/json"
+        case .multipartFormData:
+            return "" // This case doesn't have a predefined value
         }
     }
 }
