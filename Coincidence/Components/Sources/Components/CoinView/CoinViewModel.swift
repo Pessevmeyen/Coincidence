@@ -14,8 +14,9 @@ public struct CoinViewModel {
     public let price: String
     public let listedAt: Int
     public let change: String
-    public let Last24HVolume: String
+    public let last24HVolume: String
     public let icon: String
+    public let sparkline: [Double]
 
     public init(
         uuid: String,
@@ -24,8 +25,9 @@ public struct CoinViewModel {
         price: String,
         listedAt: Int,
         change: String,
-        Last24HVolume: String,
-        icon: String
+        last24HVolume: String,
+        icon: String,
+        sparkline: [Double]
     ) {
         self.uuid = uuid
         self.symbol = symbol
@@ -33,7 +35,8 @@ public struct CoinViewModel {
         self.price = price
         self.listedAt = listedAt
         self.change = change
-        self.Last24HVolume = Last24HVolume
+        self.last24HVolume = last24HVolume
         self.icon = icon
+        self.sparkline = sparkline
     }
 }
