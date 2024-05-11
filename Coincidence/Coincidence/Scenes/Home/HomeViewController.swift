@@ -138,6 +138,7 @@ extension HomeViewController: HomeDisplayLogic {
         configureButton(title: viewModel.buttonTitle, imageName: viewModel.imageName)
         self.viewModel?.items = viewModel.items
         tableView.reloadData()
+        tableView.scrollToRow(at: IndexPath(row: 0, section: 0), at: .top, animated: true)
     }
 
     func displayDetail() {

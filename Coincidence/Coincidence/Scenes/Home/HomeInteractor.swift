@@ -68,27 +68,32 @@ final class HomeInteractor: HomeBusinessLogic, HomeDataStore {
         case .price(let isHigherToLower):
             isHighToLow = isHigherToLower
             coinListResponse?.coins?.sort(by: {
-                isHigherToLower ? (Double($0.price.stringValue) ?? .zero) > (Double($1.price.stringValue) ?? .zero) : (Double($0.price.stringValue) ?? .zero) < (Double($1.price.stringValue) ?? .zero)
+                isHigherToLower ? Double($0.price.stringValue).doubleValue > Double($1.price.stringValue).doubleValue : 
+                Double($0.price.stringValue).doubleValue < Double($1.price.stringValue).doubleValue
             })
         case .marketCap(let isHigherToLower):
             isHighToLow = isHigherToLower
             coinListResponse?.coins?.sort(by: {
-                isHigherToLower ? $0.marketCap.stringValue > $1.marketCap.stringValue : $0.marketCap.stringValue < $1.marketCap.stringValue
+                isHigherToLower ? Double($0.marketCap.stringValue).doubleValue > Double($1.marketCap.stringValue).doubleValue : 
+                Double($0.marketCap.stringValue).doubleValue < Double($1.marketCap.stringValue).doubleValue
             })
         case .volume(let isHigherToLower):
             isHighToLow = isHigherToLower
             coinListResponse?.coins?.sort(by: {
-                isHigherToLower ? (Double($0.the24HVolume.stringValue) ?? .zero) > (Double($1.the24HVolume.stringValue) ?? .zero) : (Double($0.the24HVolume.stringValue) ?? .zero) < (Double($1.the24HVolume.stringValue) ?? .zero)
+                isHigherToLower ? Double($0.the24HVolume.stringValue).doubleValue > Double($1.the24HVolume.stringValue).doubleValue : 
+                Double($0.the24HVolume.stringValue).doubleValue < Double($1.the24HVolume.stringValue).doubleValue
             })
         case .change(let isHigherToLower):
             isHighToLow = isHigherToLower
             coinListResponse?.coins?.sort(by: {
-                isHigherToLower ? $0.change.stringValue > $1.change.stringValue : $0.change.stringValue < $1.change.stringValue
+                isHigherToLower ? Double($0.change.stringValue).doubleValue > Double($1.change.stringValue).doubleValue : 
+                Double($0.change.stringValue).doubleValue < Double($1.change.stringValue).doubleValue
             })
         case .listed(let isHigherToLower):
             isHighToLow = isHigherToLower
             coinListResponse?.coins?.sort(by: {
-                isHigherToLower ? $0.listedAt.intValue > $1.listedAt.intValue : $0.listedAt.intValue < $1.listedAt.intValue
+                isHigherToLower ? $0.listedAt.intValue > $1.listedAt.intValue : 
+                $0.listedAt.intValue < $1.listedAt.intValue
             })
         }
 
