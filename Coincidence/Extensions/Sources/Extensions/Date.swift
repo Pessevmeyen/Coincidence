@@ -2,7 +2,7 @@
 //  File.swift
 //  
 //
-//  Created by Furkan MobBook on 10.05.2024.
+//  Created by Furkan Eruçar on 10.05.2024.
 //
 
 import Foundation
