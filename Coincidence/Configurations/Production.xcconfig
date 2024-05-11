@@ -2,5 +2,5 @@ APP_NAME = Coincidence
 BUNDLE_ID = com.furkan.Coincidence
 BASE_URL = https:/$()/api.coinranking.com/v2
 INSTALL_OWNER = furkan
-APP_VERSION = 0.0.1
+APP_VERSION = 1.0.0
 PROJECT_VERSION = 1
