@@ -23,8 +23,10 @@ enum Home {
         struct Response {
             let items: CoinListResponse
         }
+
         struct ViewModel {
             var items: [CoinViewModel]
+            let imageName: String
         }
     }
 
@@ -32,8 +34,19 @@ enum Home {
         struct Response {
             let items: CoinListResponse
         }
+
         struct ViewModel {
             let menu: UIMenu
+        }
+    }
+
+    enum SortType {
+        struct Request {
+            let isHigherToLower: Bool
+        }
+
+        struct ViewModel {
+            let isHigherToLower: Bool
         }
     }
 
@@ -41,10 +54,30 @@ enum Home {
         struct Response {
             let buttonTitle: String
             let coins: [Coin]
+            let isHigherToLower: Bool
         }
+
         struct ViewModel {
             let buttonTitle: String
             let items: [CoinViewModel]
+            let isHigherToLower: Bool
+            let imageName: String
+        }
+    }
+
+    enum Navigate {
+        struct Request {
+            let index: Int
+        }
+    }
+
+    enum Warning {
+        struct Response {
+            let message: String
+        }
+
+        struct ViewModel {
+            let message: String
         }
     }
 }

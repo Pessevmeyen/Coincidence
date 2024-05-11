@@ -5,20 +5,21 @@ import PackageDescription
 
 let package = Package(
     name: "Components",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(
             name: "Components",
             targets: ["Components"]),
     ],
     dependencies: [
-        .package(name: "Extensions", path: "../Extensions")
+        .package(name: "Extensions", path: "../Extensions"),
+        .package(name: "API", path: "../API")
     ],
     targets: [
         .target(
             name: "Components",
             dependencies: [
-                "Extensions"
+                "Extensions", "API"
             ]
         ),
         .testTarget(
