@@ -1,121 +1,117 @@
 {
-  "status" : "success",
-  "data" : {
-    "coin" : {
-      "rank" : 1,
-      "color" : "#f7931A",
-      "tier" : 1,
-      "contractAddresses" : [
-
-      ],
-      "websiteUrl" : "https:\/\/bitcoin.org",
-      "numberOfExchanges" : 116,
-      "fullyDilutedMarketCap" : "1278640974184",
-      "tags" : [
-        "layer-1",
-        "proof-of-work"
-      ],
-      "sparkline" : [
-        "62821.78167899431",
-        "62878.25591152",
-        "62881.044270011684",
-        "62910.840213328585",
-        "62800.235059800565",
-        "62902.56173288036",
-        "63174.62467213197",
-        "62969.33176688974",
-        "62982.615041007506",
-        "63010.0706114303",
-        "63020.27936476365",
-        "63207.76705336302",
-        "62964.25964550045",
-        "62208.69818638001",
-        "61026.40778292193",
-        "60938.796458920726",
-        "60596.54318818922",
-        "60473.37900985716",
-        "60694.44856867849",
-        "60714.05584956018",
-        "60575.834656945364",
-        "60783.517899476916",
-        "60924.407040246224",
-        "60811.12892364149"
-      ],
-      "btcPrice" : "1",
-      "uuid" : "Qwsogvtv82FCd",
-      "listedAt" : 1330214400,
-      "links" : [
-        {
-          "name" : "bitcoin.org",
-          "type" : "website",
-          "url" : "https:\/\/bitcoin.org"
-        },
-        {
-          "name" : "bitcoinmagazine.com",
-          "url" : "https:\/\/bitcoinmagazine.com\/",
-          "type" : "website"
-        },
-        {
-          "name" : "bitcointalk.org",
-          "url" : "https:\/\/bitcointalk.org\/",
-          "type" : "bitcointalk"
-        },
-        {
-          "name" : "blockchain.com",
-          "url" : "https:\/\/www.blockchain.com\/explorer",
-          "type" : "explorer"
-        },
-        {
-          "name" : "bitcoin\/bitcoin",
-          "url" : "https:\/\/github.com\/bitcoin\/bitcoin",
-          "type" : "github"
-        },
-        {
-          "name" : "r\/bitcoin",
-          "url" : "https:\/\/www.reddit.com\/r\/bitcoin\/",
-          "type" : "reddit"
-        },
-        {
-          "name" : "Bitcoin_Magazine",
-          "url" : "https:\/\/t.me\/Bitcoin_Magazine",
-          "type" : "telegram"
-        },
-        {
-          "name" : "bitcoin",
-          "url" : "https:\/\/t.me\/bitcoin",
-          "type" : "telegram"
-        },
-        {
-          "name" : "Bitcoin Whitepaper",
-          "url" : "https:\/\/bitcoin.org\/bitcoin.pdf",
-          "type" : "whitepaper"
-        }
-      ],
-      "name" : "Bitcoin",
-      "priceAt" : 1715392380,
-      "supply" : {
-        "circulating" : "19696656",
-        "confirmed" : true,
-        "supplyAt" : 1715392441,
-        "max" : "21000000",
-        "total" : "19696656"
+  "coin" : {
+    "rank" : 4,
+    "color" : "#e8b342",
+    "tier" : 1,
+    "contractAddresses" : [
+      "bnb-beacon-chain\/",
+      "avalanche-c-chain\/0x264c1383EA520f73dd837F915ef3a732e204a493",
+      "ethereum\/0xb8c77482e45f1f44de1745f52c74426c631bdd52"
+    ],
+    "websiteUrl" : "https:\/\/www.binance.com\/?ref=35424440",
+    "numberOfExchanges" : 64,
+    "fullyDilutedMarketCap" : "87401719173",
+    "tags" : [
+      "exchange",
+      "staking",
+      "layer-1",
+      "altcoin"
+    ],
+    "sparkline" : [
+      "593.4979308972855",
+      "594.7344970338513",
+      "595.4193916689348",
+      "595.3203119516847",
+      "591.5891751626131",
+      "586.7249301257592",
+      "586.0320790303259",
+      "584.172102043186",
+      "586.05353222288",
+      "586.4038797200501",
+      "585.5505168010397",
+      "584.876889493826",
+      "586.3058966075621",
+      "586.3051466613063",
+      "586.6290733070725",
+      "588.1291154089299",
+      "583.8183478992547",
+      "583.5099600039168",
+      "583.1559761192924",
+      "584.5433165066216",
+      "586.3828413475046",
+      "586.485106017437",
+      "586.7402452947057",
+      "586.2914163302919"
+    ],
+    "btcPrice" : "0.009643421299984963",
+    "uuid" : "WcwrkfNI4FUAe",
+    "listedAt" : 1503014400,
+    "links" : [
+      {
+        "name" : "binance.com",
+        "url" : "https:\/\/www.binance.com\/?ref=35424440",
+        "type" : "website"
       },
-      "iconUrl" : "https:\/\/cdn.coinranking.com\/bOabBYkcX\/bitcoin_btc.svg",
-      "change" : "-3.10",
-      "symbol" : "BTC",
-      "marketCap" : "1199283400762",
-      "allTimeHigh" : {
-        "price" : "73646.0632562494",
-        "timestamp" : 1710400080
+      {
+        "name" : "binance",
+        "url" : "https:\/\/www.facebook.com\/binance",
+        "type" : "facebook"
       },
-      "hasContent" : true,
-      "lowVolume" : false,
-      "coinrankingUrl" : "https:\/\/coinranking.com\/coin\/Qwsogvtv82FCd+bitcoin-btc",
-      "24hVolume" : "25247254899",
-      "price" : "60887.665437322044",
-      "numberOfMarkets" : 3120,
-      "notices" : null,
-      "description" : "Bitcoin is a digital currency with a finite supply, allowing users to send\/receive money without a central bank\/government, often nicknamed \"Digital Gold\"."
-    }
+      {
+        "name" : "Binance",
+        "url" : "https:\/\/www.instagram.com\/Binance\/",
+        "type" : "instagram"
+      },
+      {
+        "name" : "binance",
+        "url" : "https:\/\/www.reddit.com\/r\/binance",
+        "type" : "reddit"
+      },
+      {
+        "name" : "BinanceExchange",
+        "url" : "https:\/\/t.me\/BinanceExchange",
+        "type" : "telegram"
+      },
+      {
+        "name" : "BinanceChinese",
+        "url" : "https:\/\/t.me\/BinanceChinese",
+        "type" : "telegram"
+      },
+      {
+        "name" : "binance_announcements",
+        "url" : "https:\/\/t.me\/binance_announcements",
+        "type" : "telegram"
+      },
+      {
+        "name" : "binance",
+        "url" : "https:\/\/twitter.com\/binance",
+        "type" : "twitter"
+      }
+    ],
+    "name" : "BNB",
+    "priceAt" : 1715423280,
+    "supply" : {
+      "circulating" : "148655352.64298397",
+      "confirmed" : true,
+      "supplyAt" : 1715386194,
+      "max" : null,
+      "total" : "148930232.1730123"
+    },
+    "iconUrl" : "https:\/\/cdn.coinranking.com\/B1N19L_dZ\/bnb.svg",
+    "change" : "-1.12",
+    "symbol" : "BNB",
+    "marketCap" : "87240402407",
+    "allTimeHigh" : {
+      "price" : "699.927095612492",
+      "timestamp" : 1620604800
+    },
+    "hasContent" : true,
+    "lowVolume" : false,
+    "coinrankingUrl" : "https:\/\/coinranking.com\/coin\/WcwrkfNI4FUAe+bnb-bnb",
+    "24hVolume" : "795339962",
+    "price" : "586.8635125195339",
+    "numberOfMarkets" : 381,
+    "notices" : null,
+    "description" : "Binance Coin (BNB) is a utility token used to pay for trading fees at a discounted rate on the Binance exchange, founded by Changpeng Zhao (CZ) in 2017."
   }
 }

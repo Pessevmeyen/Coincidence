@@ -8,6 +8,7 @@
 @testable import Coincidence
 @testable import API
 import XCTest
+@testable import Components
 
 final class HomeViewControllerTests: XCTestCase {
     var viewController: HomeViewController!
@@ -37,12 +38,31 @@ final class HomeViewControllerTests: XCTestCase {
         XCTAssertTrue(viewController.sortingButton.showsMenuAsPrimaryAction)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            XCTAssertEqual(self.viewController.viewModel?.imageName, "line.3.horizontal.decrease.circle")
-            XCTAssertFalse(self.viewController.refreshControl.isRefreshing)
-            XCTAssertEqual(self.viewController.tableView.numberOfRows(inSection: 0), 0)
+            self.viewControllerAsserts()
             expectation.fulfill()
         }
         waitForExpectations(timeout: 2.0, handler: nil)
+    }
+
+    func testPullToRefresh() {
+        // Given
+        let expectation = expectation(description: "DisplayCoins")
+        // When
+        viewController.refresh()
+        // Then
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.viewControllerAsserts()
+            expectation.fulfill()
+        }
+        waitForExpectations(timeout: 2.0, handler: nil)
+    }
+
+    func viewControllerAsserts() {
+        XCTAssertNotNil(self.viewController.viewModel)
+        XCTAssertNil(self.viewController.sortingButton.titleLabel?.text)
+        XCTAssertEqual(self.viewController.viewModel?.imageName, "line.3.horizontal.decrease.circle")
+        XCTAssertFalse(self.viewController.refreshControl.isRefreshing)
+        XCTAssertEqual(self.viewController.tableView.numberOfRows(inSection: 0), 3)
     }
 
     func testDidSelect() {
