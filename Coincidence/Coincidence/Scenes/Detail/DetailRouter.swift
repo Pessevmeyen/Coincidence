@@ -10,7 +10,7 @@ import Foundation
 import SwiftUI
 
 protocol DetailRoutingLogic: AnyObject {
-    func routeToDetail(_ viewModel: DetailViewModel, candleData: [CandleData])
+    func routeToDetail(_ viewModel: DetailViewModel, candleData: [ChartGraphModel])
 }
 
 protocol DetailDataPassing: AnyObject {
@@ -22,7 +22,7 @@ final class DetailRouter: DetailRoutingLogic, DetailDataPassing {
     weak var viewController: DetailViewController?
     var dataStore: DetailDataStore?
     
-    func routeToDetail(_ viewModel: DetailViewModel, candleData: [CandleData]) {
+    func routeToDetail(_ viewModel: DetailViewModel, candleData: [ChartGraphModel]) {
         let swiftUIView = DetailView(viewModel: viewModel, candleData: candleData)
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }

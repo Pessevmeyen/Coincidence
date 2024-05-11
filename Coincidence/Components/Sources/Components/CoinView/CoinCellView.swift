@@ -24,32 +24,32 @@ struct CoinCellView: View {
         .frame(height: 48)
     }
 
-    @ViewBuilder var coinIconView: some View {
+    @ViewBuilder private var coinIconView: some View {
         let url = URL(string: viewModel.icon)!
         ResizableAsyncImage(url: url)
             .frame(width: 20, height: 20)
     }
 
-    @ViewBuilder var nameVStackView: some View {
+    @ViewBuilder private var nameVStackView: some View {
         VStack(alignment: .leading) {
             Text(viewModel.symbol)
                 .foregroundColor(Color.gray)
                 .font(.system(size: 18, weight: .regular, design: .default))
             Text(viewModel.name)
                 .foregroundColor(Color.black)
-                .font(.system(size: 18, weight: .medium, design: .default))
+                .font(.system(size: 16, weight: .medium, design: .default))
         }
         .frame(alignment: .leading)
         .padding(.leading, 12)
     }
 
-    @ViewBuilder var priceVStackView: some View {
+    @ViewBuilder private var priceVStackView: some View {
         VStack(alignment: .trailing) {
             Text(viewModel.price)
                 .foregroundColor(Color.black)
                 .font(.system(size: 20, weight: .medium, design: .default))
             Text(viewModel.change)
-                .font(.system(size: 16, weight: .medium, design: .default))
+                .font(.system(size: 14, weight: .medium, design: .default))
                 .foregroundStyle(viewModel.change.contains("-") ? .red : .green)
         }
         .frame(alignment: .trailing)
@@ -57,5 +57,17 @@ struct CoinCellView: View {
 }
 
 #Preview {
-    CoinCellView(viewModel: .init(uuid: "", symbol: "", name: "", price: "", listedAt: 0, change: "", Last24HVolume: "", icon: ""))
+    CoinCellView(
+        viewModel: .init(
+            uuid: "",
+            symbol: "", 
+            name: "",
+            price: "", 
+            listedAt: 0,
+            change: "",
+            last24HVolume: "",
+            icon: "",
+            sparkline: []
+        )
+    )
 }

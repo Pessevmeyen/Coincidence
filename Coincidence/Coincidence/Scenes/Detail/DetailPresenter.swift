@@ -46,9 +46,9 @@ final class DetailPresenter: DetailPresentationLogic {
             allTimeHighDate: Date(timeIntervalSince1970: allTheTimeHighTimeInterval).string()
         )
 
-        var candleDataArray: [CandleData] = []
+        var candleDataArray: [ChartGraphModel] = []
         for i in 0..<sparkLine.count {
-            let candleData = CandleData(sparkline: sparkLine[i], time: i)
+            let candleData = ChartGraphModel(sparkline: sparkLine[i], time: i)
             candleDataArray.append(candleData)
         }
 

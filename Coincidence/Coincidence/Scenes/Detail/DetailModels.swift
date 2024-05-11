@@ -18,7 +18,7 @@ enum Detail {
         struct ViewModel {
             let title: String
             let viewModel: DetailViewModel
-            let candleData: [CandleData]
+            let candleData: [ChartGraphModel]
         }
     }
 
