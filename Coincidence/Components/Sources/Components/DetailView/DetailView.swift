@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 public struct DetailView: View {
     public init(viewModel: DetailViewModel, candleData: [ChartGraphModel]) {
         self.viewModel = viewModel
@@ -225,6 +224,27 @@ public struct DetailView: View {
     }
 }
 
-//#Preview {
-//    DetailView(viewModel: .init(uuid: "", symbol: "", name: "", price: "", listedAt: 0, change: "", last24HVolume: "", sparkline: []))
-//}
+#Preview {
+    DetailView(
+        viewModel: .init(
+            uuid: "",
+            symbol: "",
+            name: "",
+            price: "",
+            listedAt: .zero,
+            change: "",
+            last24HVolume: "",
+            sparkline: [],
+            description: "",
+            highValue: .zero,
+            lowValue: .zero,
+            rank: .zero,
+            icon: "",
+            links: [],
+            hours: [],
+            allTimeHighPrice: "",
+            allTimeHighDate: ""
+        ),
+        candleData: []
+    )
+}
