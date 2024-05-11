@@ -12,10 +12,10 @@ import UIKit
 protocol HomePresentationLogic: AnyObject {
     func presentUIElements()
     func presentCoinList(response: Home.Coins.Response)
-    func presentSortItems()
     func presentFilteredCoins(response: Home.SortedCoin.Response)
     func presentDetail()
     func presentWarning(response: Home.Warning.Response)
+    func presentItems()
 }
 
 final class HomePresenter: HomePresentationLogic {
@@ -27,7 +27,8 @@ final class HomePresenter: HomePresentationLogic {
             viewModel: .init(
                 title: Constants.Home.homeTitle,
                 headerTitle: Constants.Home.headerTitle,
-                initialButtonTitle: Constants.Home.sortTitle
+                initialButtonTitle: Constants.Home.sortTitle,
+                imageName: "line.3.horizontal.decrease.circle"
             )
         )
     }
@@ -53,59 +54,35 @@ final class HomePresenter: HomePresentationLogic {
 
         viewController?.displayCoins(
             viewModel: .init(
-                items: items,
-                imageName: "line.3.horizontal.decrease.circle"
+                items: items
             )
         )
     }
 
-    func presentSortItems() {
-        let menu = createMenu(
-            title: Constants.Home.sortTitle,
-            actions: [
-                setAction(title: "Price (Higher to Lower)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsPrice(viewModel: .init(isHigherToLower: true))
-                },
-                setAction(title: "Price (Lower to Higher)") { [weak self] in
-                    guard let self else { return }
-                        self.viewController?.displaySortAsPrice(viewModel: .init(isHigherToLower: false))
-                },
-                setAction(title: "Market Cap (Higher to Lower)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsMarketCap(viewModel: .init(isHigherToLower: true))
-                },
-                setAction(title: "Market Cap (Lower to Higher)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsMarketCap(viewModel: .init(isHigherToLower: false))
-                },
-                setAction(title: "24h Volume (Higher to Lower)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAs24HVolume(viewModel: .init(isHigherToLower: true))
-                },
-                setAction(title: "24h Volume (Lower to Higher)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAs24HVolume(viewModel: .init(isHigherToLower: false))
-                },
-                setAction(title: "Change (Higher to Lower)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsChange(viewModel: .init(isHigherToLower: true))
-                },
-                setAction(title: "Change (Lower to Higher)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsChange(viewModel: .init(isHigherToLower: false))
-                },
-                setAction(title: "Listed At (Higher to Lower)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsListedAt(viewModel: .init(isHigherToLower: true))
-                },
-                setAction(title: "Listed At (Lower to Higher)") { [weak self] in
-                    guard let self else { return }
-                    self.viewController?.displaySortAsListedAt(viewModel: .init(isHigherToLower: false))
-                }
-            ]
-        )
+    func presentItems() {
+        let items: [Home.SortItem] = [
+            .price(isHigherToLower: true),
+            .price(isHigherToLower: false),
+            .marketCap(isHigherToLower: true),
+            .marketCap(isHigherToLower: false),
+            .volume(isHigherToLower: true),
+            .volume(isHigherToLower: false),
+            .change(isHigherToLower: true),
+            .change(isHigherToLower: false),
+            .listed(isHigherToLower: true),
+            .listed(isHigherToLower: false)
+        ]
 
+        var menuActions: [UIAction] = []
+
+        items.forEach { item in
+            menuActions.append(.init(title: item.title, handler: { [weak self] _ in
+                self?.viewController?.displayItem(viewModel: .init(type: item))
+
+            }))
+        }
+
+        let menu = UIMenu(title: Constants.Home.sortTitle, options: .displayInline, children: menuActions)
         viewController?.displaySortItems(viewModel: .init(menu: menu))
     }
 
@@ -144,24 +121,5 @@ final class HomePresenter: HomePresentationLogic {
 
     func presentWarning(response: Home.Warning.Response) {
         viewController?.displayWarning(errorModel: .init(message: response.message))
-    }
-}
-
-extension HomePresenter {
-    private func setAction(title: String, action: @escaping () -> Void) -> (title: String, action: () -> Void) {
-        return (title: title, action: action)
-    }
-
-    private func createMenu(title: String, actions: [(title: String, action: () -> Void)]) -> UIMenu {
-        var menuElements: [UIAction] = []
-
-        for action in actions {
-            let menuAction = UIAction(title: action.title, image: nil) { _ in
-                action.action()
-            }
-            menuElements.append(menuAction)
-        }
-
-        return UIMenu(title: title, options: .displayInline, children: menuElements)
     }
 }
