@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		190869352BEC1B4D001EB686 /* Detail.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1908692E2BEC1B4D001EB686 /* Detail.storyboard */; };
+		190869362BEC1B4D001EB686 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1908692F2BEC1B4D001EB686 /* DetailViewController.swift */; };
+		190869372BEC1B4D001EB686 /* DetailPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869302BEC1B4D001EB686 /* DetailPresenter.swift */; };
+		190869382BEC1B4D001EB686 /* DetailInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869312BEC1B4D001EB686 /* DetailInteractor.swift */; };
+		190869392BEC1B4D001EB686 /* DetailModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869322BEC1B4D001EB686 /* DetailModels.swift */; };
+		1908693A2BEC1B4D001EB686 /* DetailWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869332BEC1B4D001EB686 /* DetailWorker.swift */; };
+		1908693B2BEC1B4D001EB686 /* DetailRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190869342BEC1B4D001EB686 /* DetailRouter.swift */; };
 		19BDCFE42BEA7B7C007E1399 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */; };
 		19BDCFE62BEA7B7C007E1399 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */; };
 		19BDCFE82BEA7B7C007E1399 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BDCFE72BEA7B7C007E1399 /* ViewController.swift */; };
@@ -47,6 +54,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1908692E2BEC1B4D001EB686 /* Detail.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Detail.storyboard; sourceTree = "<group>"; };
+		1908692F2BEC1B4D001EB686 /* DetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewController.swift; sourceTree = "<group>"; };
+		190869302BEC1B4D001EB686 /* DetailPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailPresenter.swift; sourceTree = "<group>"; };
+		190869312BEC1B4D001EB686 /* DetailInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailInteractor.swift; sourceTree = "<group>"; };
+		190869322BEC1B4D001EB686 /* DetailModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailModels.swift; sourceTree = "<group>"; };
+		190869332BEC1B4D001EB686 /* DetailWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailWorker.swift; sourceTree = "<group>"; };
+		190869342BEC1B4D001EB686 /* DetailRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailRouter.swift; sourceTree = "<group>"; };
 		19BDCFE02BEA7B7C007E1399 /* Coincidence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coincidence.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		19BDCFE32BEA7B7C007E1399 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		19BDCFE52BEA7B7C007E1399 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -173,6 +187,7 @@
 		19BDD0132BEA9866007E1399 /* Scenes */ = {
 			isa = PBXGroup;
 			children = (
+				19FB2E952BEC0E2000A6C515 /* Detail */,
 				19BDD0142BEA988C007E1399 /* Home */,
 			);
 			path = Scenes;
@@ -205,6 +220,20 @@
 				19BDD0272BEA9C8C007E1399 /* Constants.swift */,
 			);
 			path = Helpers;
+			sourceTree = "<group>";
+		};
+		19FB2E952BEC0E2000A6C515 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				1908692E2BEC1B4D001EB686 /* Detail.storyboard */,
+				1908692F2BEC1B4D001EB686 /* DetailViewController.swift */,
+				190869312BEC1B4D001EB686 /* DetailInteractor.swift */,
+				190869302BEC1B4D001EB686 /* DetailPresenter.swift */,
+				190869322BEC1B4D001EB686 /* DetailModels.swift */,
+				190869332BEC1B4D001EB686 /* DetailWorker.swift */,
+				190869342BEC1B4D001EB686 /* DetailRouter.swift */,
+			);
+			path = Detail;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -301,7 +330,6 @@
 			);
 			mainGroup = 19BDCFD72BEA7B7C007E1399;
 			packageReferences = (
-				19CAB4C52BEABC570035BA01 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = 19BDCFE12BEA7B7C007E1399 /* Products */;
 			projectDirPath = "";
@@ -322,6 +350,7 @@
 				19BDCFED2BEA7B7E007E1399 /* Assets.xcassets in Resources */,
 				19BDCFF02BEA7B7E007E1399 /* Base in Resources */,
 				19BDD01D2BEA98A5007E1399 /* Home.storyboard in Resources */,
+				190869352BEC1B4D001EB686 /* Detail.storyboard in Resources */,
 				19BDD0252BEA9AD8007E1399 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -351,6 +380,12 @@
 				19BDD01F2BEA98A5007E1399 /* HomePresenter.swift in Sources */,
 				19BDD0202BEA98A5007E1399 /* HomeInteractor.swift in Sources */,
 				19BDD0212BEA98A5007E1399 /* HomeModels.swift in Sources */,
+				190869362BEC1B4D001EB686 /* DetailViewController.swift in Sources */,
+				190869372BEC1B4D001EB686 /* DetailPresenter.swift in Sources */,
+				190869382BEC1B4D001EB686 /* DetailInteractor.swift in Sources */,
+				190869392BEC1B4D001EB686 /* DetailModels.swift in Sources */,
+				1908693A2BEC1B4D001EB686 /* DetailWorker.swift in Sources */,
+				1908693B2BEC1B4D001EB686 /* DetailRouter.swift in Sources */,
 				19BDD0222BEA98A5007E1399 /* HomeWorker.swift in Sources */,
 				19BDD0282BEA9C8C007E1399 /* Constants.swift in Sources */,
 				19BDD0232BEA98A5007E1399 /* HomeRouter.swift in Sources */,
@@ -485,7 +520,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -616,7 +651,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -755,7 +790,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -886,7 +921,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Home;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -992,17 +1027,6 @@
 			defaultConfigurationName = ProductionRelease;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		19CAB4C52BEABC570035BA01 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.9.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		19BDD02C2BEAA9D0007E1399 /* Components */ = {

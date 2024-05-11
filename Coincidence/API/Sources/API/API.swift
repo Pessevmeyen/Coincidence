@@ -2,23 +2,29 @@
 //  API.swift
 //
 //
-//  Created by Furkan MobBook on 8.05.2024.
+//  Created by Furkan Eruçar on 10.05.2024.
 //
 
 import Foundation
 import Extensions
 
 public enum API {
-    static func getURL(with trail: String) -> URL {
-        let baseURL = Bundle.main.infoForKey("BASE_URL")
-        let urlString = "\(baseURL ?? "")/\(trail)\(apiKey())"
-        guard let url = URL(string: urlString) else { fatalError("Could not initialize URL '\(urlString)'") }
+    static func prepareUrl(withPath path: String) -> URL {
+        guard let baseURL = Bundle.main.infoForKey("BASE_URL") else {
+            fatalError("Could not create BaseURL")
+
+        }
+
+        guard let url = URL(string: "\(baseURL)\(path)") else {
+            fatalError("Could not create url")
+        }
+
         return url
     }
-}
 
-extension API {
-    static func apiKey() -> String {
-        return "?api_key=coinranking3637f9a7d83dc4981212d4704cac5361ee32ad1ec2d8488d"
+    static func getHeader(contentType: ContentType) -> [String: String] {
+        var headers: [String: String] = [:]
+        headers["Content-Type"] = contentType.rawValue
+        return headers
     }
 }

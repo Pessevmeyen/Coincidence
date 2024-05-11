@@ -12,12 +12,14 @@ protocol HomeDisplayLogic: AnyObject {
     func displayUIElements(viewModel: Home.Fetch.ViewModel)
     func displayCoins(viewModel: Home.Coins.ViewModel)
     func displaySortItems(viewModel: Home.SortItems.ViewModel)
-    func displaySortAsPrice()
-    func displaySortAsMarketCap()
-    func displaySortAs24HVolume()
-    func displaySortAsChange()
-    func displaySortAsListedAt()
+    func displaySortAsPrice(viewModel: Home.SortType.ViewModel)
+    func displaySortAsMarketCap(viewModel: Home.SortType.ViewModel)
+    func displaySortAs24HVolume(viewModel: Home.SortType.ViewModel)
+    func displaySortAsChange(viewModel: Home.SortType.ViewModel)
+    func displaySortAsListedAt(viewModel: Home.SortType.ViewModel)
     func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel)
+    func displayDetail()
+    func displayWarning(errorModel: Home.Warning.ViewModel)
 }
 
 final class HomeViewController: UIViewController {
@@ -34,6 +36,8 @@ final class HomeViewController: UIViewController {
     @IBOutlet var sortingButton: UIButton!
 
     var viewModel: Home.Coins.ViewModel?
+
+    let refreshControl = UIRefreshControl()
 
     var interactor: HomeBusinessLogic?
     var router: (HomeRoutingLogic & HomeDataPassing)?
@@ -55,6 +59,7 @@ final class HomeViewController: UIViewController {
         interactor?.fetchUIElements()
         interactor?.fetchCoinList()
         interactor?.fetchSortItems()
+        configureRefreshControl()
     }
 
     // MARK: Setup
@@ -70,6 +75,21 @@ final class HomeViewController: UIViewController {
         presenter.viewController = viewController
         router.viewController = viewController
         router.dataStore = interactor
+    }
+
+    private func configureButton(title: String, imageName: String) {
+        sortingButton.setTitle(title, for: .normal)
+        sortingButton.setImage(UIImage(systemName: imageName), for: .normal)
+    }
+
+    private func configureRefreshControl() {
+        refreshControl.attributedTitle = NSAttributedString(string: Constants.Home.refreshTitle)
+        refreshControl.addTarget(self, action: #selector(self.refresh(_:)), for: .valueChanged)
+        tableView.addSubview(refreshControl)
+    }
+
+    @objc func refresh(_ sender: AnyObject) {
+        interactor?.fetchCoinList()
     }
 }
 
@@ -87,7 +107,8 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        print(indexPath.row)
+        ActivityIndicator.shared.show()
+        interactor?.navigateToDetail(request: .init(index: indexPath.row))
     }
 }
 
@@ -96,12 +117,16 @@ extension HomeViewController: HomeDisplayLogic {
         title = viewModel.title
         headerTitle.text = viewModel.headerTitle
         sortingButton.layer.cornerRadius = sortingButton.frame.height / 2
-//        sortingButton.setTitle(viewModel.initialButtonTitle, for: .normal)
     }
 
     func displayCoins(viewModel: Home.Coins.ViewModel) {
-        self.viewModel = viewModel
-        tableView.reloadData()
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            configureButton(title: "", imageName: viewModel.imageName)
+            refreshControl.endRefreshing()
+            self.viewModel = viewModel
+            tableView.reloadData()
+        }
     }
 
     func displaySortItems(viewModel: Home.SortItems.ViewModel) {
@@ -109,29 +134,43 @@ extension HomeViewController: HomeDisplayLogic {
         sortingButton.showsMenuAsPrimaryAction = true
     }
 
-    func displaySortAsPrice() {
-        interactor?.sortAsPrice()
-    }
-
-    func displaySortAsMarketCap() {
-        interactor?.sortAsMarketCap()
-    }
-
-    func displaySortAs24HVolume() {
-        interactor?.sortAs24HVolume()
-    }
-
-    func displaySortAsChange() {
-        interactor?.sortAsChange()
-    }
-
-    func displaySortAsListedAt() {
-        interactor?.sortAsListedAt()
-    }
-
     func displayFilteredCoins(viewModel: Home.SortedCoin.ViewModel) {
-        sortingButton.setTitle(viewModel.buttonTitle, for: .normal)
+        configureButton(title: viewModel.buttonTitle, imageName: viewModel.imageName)
         self.viewModel?.items = viewModel.items
         tableView.reloadData()
+    }
+
+    func displayDetail() {
+        router?.routeToDetail()
+    }
+
+    func displayWarning(errorModel: Home.Warning.ViewModel) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            refreshControl.endRefreshing()
+        }
+        showAlert(message: errorModel.message)
+    }
+}
+
+extension HomeViewController {
+    func displaySortAsPrice(viewModel: Home.SortType.ViewModel) {
+        interactor?.sortAsPrice(request: .init(isHigherToLower: viewModel.isHigherToLower))
+    }
+
+    func displaySortAsMarketCap(viewModel: Home.SortType.ViewModel) {
+        interactor?.sortAsMarketCap(request: .init(isHigherToLower: viewModel.isHigherToLower))
+    }
+
+    func displaySortAs24HVolume(viewModel: Home.SortType.ViewModel) {
+        interactor?.sortAs24HVolume(request: .init(isHigherToLower: viewModel.isHigherToLower))
+    }
+
+    func displaySortAsChange(viewModel: Home.SortType.ViewModel) {
+        interactor?.sortAsChange(request: .init(isHigherToLower: viewModel.isHigherToLower))
+    }
+
+    func displaySortAsListedAt(viewModel: Home.SortType.ViewModel) {
+        interactor?.sortAsListedAt(request: .init(isHigherToLower: viewModel.isHigherToLower))
     }
 }
