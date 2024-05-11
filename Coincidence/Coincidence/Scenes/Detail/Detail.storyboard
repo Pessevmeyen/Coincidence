@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YvK-kA-M8a">
-                                <rect key="frame" x="0.0" y="48" width="414" height="814"/>
+                                <rect key="frame" x="0.0" y="48" width="414" height="848"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                         </subviews>
@@ -28,7 +28,7 @@
                             <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="YvK-kA-M8a" secondAttribute="trailing" id="DMO-mI-GlX"/>
                             <constraint firstItem="YvK-kA-M8a" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" id="LaI-NJ-hUI"/>
                             <constraint firstItem="YvK-kA-M8a" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" id="Xl4-vn-hhf"/>
-                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="YvK-kA-M8a" secondAttribute="bottom" id="pox-lz-PZq"/>
+                            <constraint firstAttribute="bottom" secondItem="YvK-kA-M8a" secondAttribute="bottom" id="pox-lz-PZq"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="udV-SM-2oZ"/>

@@ -25,19 +25,20 @@ final class DetailInteractor: DetailBusinessLogic, DetailDataStore {
     var id: String?
 
     func fetchCoinDetail() {
-        let request = CoinDetailRequest(
-            id: id.stringValue
-        )
+        Task { @MainActor in
+            let request = CoinDetailRequest(id: id.stringValue)
 
-        worker.getCoinDetail(request: request) { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case let .success(response):
-                guard let response else { return }
-                presenter?.presentCoinDetail(response: .init(model: response))
-            case let .failure(error):
-                print(error)
-//                presenter?.presentWarning(error.localizedDescription)
+            await worker.getCoinDetail(request: request) { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case let .success(response):
+                    guard let response else { return }
+                    presenter?.presentCoinDetail(response: .init(model: response))
+                    ActivityIndicator.shared.hide()
+                case let .failure(error):
+                    presenter?.presentWarning(response: .init(message: error.localizedDescription))
+                    ActivityIndicator.shared.hide()
+                }
             }
         }
     }

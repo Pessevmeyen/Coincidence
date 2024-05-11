@@ -9,7 +9,6 @@ import API
 import Foundation
 import Components
 
-// swiftlint:disable nesting
 enum Detail {
     enum Fetch {
         struct Response {
@@ -19,7 +18,17 @@ enum Detail {
         struct ViewModel {
             let title: String
             let viewModel: DetailViewModel
+            let candleData: [CandleData]
+        }
+    }
+
+    enum Warning {
+        struct Response {
+            let message: String
+        }
+
+        struct ViewModel {
+            let message: String
         }
     }
 }
-// swiftlint:enable nesting

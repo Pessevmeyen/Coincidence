@@ -11,17 +11,11 @@ import SwiftUI
 
 protocol DetailDisplayLogic: AnyObject {
     func displayUIElements(viewModel: Detail.Fetch.ViewModel)
+    func displayWarning(errorModel: Detail.Warning.ViewModel)
 }
 
 final class DetailViewController: UIViewController {
-//    @IBOutlet var stackView: UIStackView!
     @IBOutlet var contentView: UIView!
-    
-    lazy var detailView: UIView = {
-        let view = UIView()
-        view.heightAnchor.constraint(equalToConstant: 40).isActive = true
-        return view
-    }()
 
     var interactor: DetailBusinessLogic?
     var router: (DetailRoutingLogic & DetailDataPassing)?
@@ -61,24 +55,14 @@ final class DetailViewController: UIViewController {
 
 extension DetailViewController: DetailDisplayLogic {
     func displayUIElements(viewModel: Detail.Fetch.ViewModel) {
-        title = viewModel.title
-        navigationItem.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        let swiftUIView = DetailView(viewModel: viewModel.viewModel)
-        let hostingController = UIHostingController(rootView: swiftUIView)
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            title = viewModel.title
+        }
+        router?.routeToDetail(viewModel.viewModel, candleData: viewModel.candleData)
+    }
 
-        addChild(hostingController)
-        contentView.addSubview(hostingController.view)
-        hostingController.view.anchor(attributes: .init(top: contentView.topAnchor, leading: contentView.leadingAnchor, bottom: contentView.bottomAnchor, trailing: contentView.trailingAnchor, width: contentView.frame.width, height: contentView.frame.height, centerX: contentView.centerXAnchor, centerY: contentView.centerYAnchor))
-        view.backgroundColor = .brown
-//        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
-//        NSLayoutConstraint.activate([
-//            hostingController.view.topAnchor.constraint(equalTo: contentView.topAnchor),
-//            hostingController.view.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
-//            hostingController.view.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-//            hostingController.view.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-//            hostingController.view.heightAnchor.constraint(equalTo: contentView.heightAnchor),
-//            hostingController.view.widthAnchor.constraint(equalTo: contentView.widthAnchor),
-//        ])
-        hostingController.didMove(toParent: self)
+    func displayWarning(errorModel: Detail.Warning.ViewModel) {
+        showAlert(message: errorModel.message)
     }
 }

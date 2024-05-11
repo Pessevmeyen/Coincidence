@@ -11,13 +11,14 @@ import Foundation
 protocol DetailWorkingLogic: AnyObject {
     func getCoinDetail(
         request: CoinDetailRequest, _ completion: @escaping ((Result<CoinDetailResponse?, Error>) -> Void)
-    )
+    ) async
 }
 
 final class DetailWorker: DetailWorkingLogic {
     func getCoinDetail(
-        request: CoinDetailRequest, _ completion: @escaping ((Result<CoinDetailResponse?, Error>) -> Void)
-    ) {
-        NetworkingManager.fetchData(CoinDetailResponse.self, endpoint: .getCoinDetail(request), completion: completion)
+        request: CoinDetailRequest, _ completion: @escaping ((Result<CoinDetailResponse?, any Error>) -> Void)
+    ) async {
+        let result = await API.Detail.getCoinDetail(request).fetch(requestModel: CoinDetailResponse?.self)
+        completion(result)
     }
 }
